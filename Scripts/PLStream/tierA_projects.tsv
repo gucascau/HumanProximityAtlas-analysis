@@ -1,0 +1,29 @@
+PXD	repository	MSV	vendor	n_runs	raw_GB	labeling	title
+PXD013759	PRIDE		thermo	26	11.1	BioID	Defining the NSD2 interactome: PARP1 PARylation reduces NSD2 histone methyltransferase activity and impedes chromatin binding
+PXD043028	MassIVE	MSV000092177	sciex	12	12.6	TurboID/miniTurbo	Zhao_DNADamageTurboID_P36_5600
+PXD008457	MassIVE	MSV000081814	sciex	20	16.4	BioID	Proteomic and biochemical comparison of the cellular interaction partners of human VPS33A and VPS33B
+PXD007631	MassIVE	MSV000081499	sciex	14	16.4	BioID	Smith_AF6-RAS_2017
+PXD017719	MassIVE	MSV000085005	sciex	18	19.1	BioID	Aregger_C12ORF49_BioID_2020_TripleTOF5600
+PXD009368	MassIVE	MSV000082222	sciex	22	21.3	BioID	Hesketh_PCSK9_P116
+PXD021519	MassIVE	MSV000086151	sciex	30	22.7	BioID	Hesketh_AP5_P116_Hirst_et_al_20200916
+PXD057151	MassIVE	MSV000096190	sciex	18	23.4	BioID	Orofiamma_AMPK_Arf6_TripleTOF6600_P116
+PXD053402	MassIVE	MSV000095145	sciex	12	24.5	BioID	Kiriakopulos_CISTR_BioID_P124_6600
+PXD064381	MassIVE	MSV000098022	thermo	30	26.0	BioID	Genetic suppression highlights ABHD18 as a Barth Syndrome target gene
+PXD048612	MassIVE	MSV000093876	thermo	25	26.4	BioID	Ho_BLM_TOP3A_RMI_BioID_P130_Velos_Elite
+PXD056431	MassIVE	MSV000096003	thermo	41	31.7	BioID	Ward_2024_VS1_ Mapping C. difficile TcdB interactions with host proteins by BioID
+PXD014163	PRIDE		thermo	72	32.1	BioID	ALS/FTD-causing mutation in cyclin F causes the dysregulation of SFPQ
+PXD048174	PRIDE		thermo	14	32.9	TurboID/miniTurbo	Mapping the lipid droplet proteome by using proximity labeling in ccRCC cell lines
+PXD027926	MassIVE	MSV000087983	sciex	36	35.8	BioID	Hesketh_LC3B_vs_C_P116_Coelho_et_al_2021_08_13
+PXD007199	MassIVE	MSV000081411	thermo	58	39.6	BioID	Youn_et_al_RNAbodies_SAINT3105_Set1
+PXD035184	PRIDE		thermo	37	44.0	TurboID/miniTurbo	Interactome of CFTR using Apex and TurboID proximity labelling
+PXD017330	PRIDE		thermo	48	50.0	APEX	Spatio-temporal Proteomic Analysis of Stress Granule disassembly using APEX Reveals Regulation by SUMOylation and links to ALS pathogenesis
+PXD042985	MassIVE	MSV000092163	sciex	57	66.0	BioID	Xiao_etal_TWN_Bodies_BioID_Map_VS3_2023
+PXD067562	PRIDE		thermo	64	80.3	TurboID/miniTurbo	LAMP1 and LAMP2 proximity labelling
+PXD007200	MassIVE	MSV000081412	thermo	63	82.9	BioID	Youn_et_al_RNAbodies_SAINT3105_Set2
+PXD028451	MassIVE	MSV000088090	sciex	58	91.1	BioID	WilliamScott_etal_ATRX_BioID_2021_v2
+PXD038487	PRIDE		thermo	48	96.2	BioID	GID4-dependent proteome and interactome
+PXD056657	MassIVE	MSV000096053	thermo	18	145.2	BioID	Lysosomal protein atlas of brain cell types identifies SLC45A1-associated disease as a lysosomal disorder
+PXD004526	MassIVE	MSV000079890	thermo	150	170.7	BioID	StDenis_Mitosis_P103_VS14_VS15_BioID_Velos
+PXD053794	MassIVE	MSV000095270	bruker	236	309.2	BioID	EvoSep-timsTOF proximity dependent biotinylation optimization
+PXD007201	MassIVE	MSV000081413	thermo	212	240.2	BioID	Youn_et_al_RNAbodies_SAINT3105_Set3
+PXD061783	MassIVE	MSV000097307	bruker	164	555.9	BioID	The non-catalytic epsilon DNA polymerase subunit is an NPF motif recognition protein

@@ -1,0 +1,11 @@
+PXD	tier	reason	evidence
+PXD030490	B3	DIA	MSFragger: Does not support scan modes: 9 (DIA)
+PXD053794	A	DIA	MSFragger: Does not support scan modes: 9 (DIA)
+PXD082299	B2	DIA	MSFragger: Does not support scan modes: 9 (DIA)
+PXD046431	B4	DIA	MSFragger: Does not support scan modes: 9 (DIA)
+PXD077030	B1	DIA	run names P001824_DIA_*; Percolator failed
+PXD046472	B4	FAIMS	IonQuant: could not get compensation voltage
+PXD048174	A	FAIMS	IonQuant: Cannot find CV -1
+PXD058487	B1	FAIMS	run names *_FAIMS_*; IonQuant failed
+PXD073687	B2	FAIMS	IonQuant: Cannot find CV -4
+PXD061783	A	DIA	all 164 Bruker runs diaPASEF (Frames.MsMsType=9)

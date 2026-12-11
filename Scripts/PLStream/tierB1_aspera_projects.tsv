@@ -1,0 +1,25 @@
+PXD	repository	MSV	vendor	n_runs	raw_GB	labeling	title
+PXD082999	PRIDE		thermo	6	9.7	TurboID/miniTurbo	MCL1 may not mediate chemoresistance: HCT116 Data
+PXD055213	PRIDE		thermo	6	10.7	TurboID/miniTurbo	MAFG proximity proteomic analysis in melanoma cells
+PXD024630	PRIDE		thermo	8	11.1	BioID	ZNF524 directly binds telomeres and supports their integrity via TRF2/RAP1
+PXD011280	PRIDE		thermo	20	11.7	BioID	BioID proximity biotinylation-MS analysis of human main RAS GTPases in K-562 CML cells
+PXD023548	PRIDE		thermo	36	13.0	BioID	A phase separation mechanism underlies development of cancer and aberrant organization of three-dimensional chromatin structure
+PXD029019	PRIDE		bruker	12	13.8	TurboID/miniTurbo	LC-MS/MS interactomics analysis of Praf2 with timsTOF Pro
+PXD020759	PRIDE		thermo	10	16.0	TurboID/miniTurbo	Quantitative interactomics of Lck-TurboID in living human T cells unveils T cell receptor stimulation-induced proximal Lck interactors
+PXD039467	PRIDE		thermo	22	16.6	TurboID/miniTurbo	Identification of myelin basic protein interactome using TurboID proximity labeling proteomics
+PXD036262	PRIDE		thermo	13	20.4	APEX	Proximity labeling via MLF2-APEX2 fusion
+PXD077030	PRIDE		thermo	26	22.5	BioID	A proximity-labeling map of PI5P4K phosphoinositide kinases interaction networks
+PXD058235	PRIDE		thermo	28	24.1	BioID	CRKL enhances YAP signaling through binding and JNK/JUN pathway activation in liver cancer
+PXD029246	PRIDE		thermo	40	27.4	BioID	Identification of the cell cycle specific proximal interactors of PCDH7
+PXD047229	PRIDE		thermo	27	29.8	APEX	Noncanonical assembly, neddylation, and chimeric cullin-RING/RBR ubiquitylation by the 1.8  MDa CUL9 E3 ligase complex
+PXD038811	PRIDE		thermo	30	32.3	TurboID/miniTurbo	FOX transcription factors are common regulators of Wnt/Î²-catenin signaling
+PXD042014	PRIDE		thermo	32	36.0	TurboID/miniTurbo	TurboID-based proxisome mapping of the human glucocorticoid receptor in A549 cells
+PXD010950	PRIDE		thermo	18	37.8	APEX	4 RABs proxymity labelling -  APEX2-mediated RAB proximity labeling identifies a role for RAB21 in clathrin-independent cargo sorting
+PXD049991	PRIDE		bruker	45	42.9	BioID	Distinct interactomes of ADAR1 nuclear and cytoplasmic protein isoforms and their responses to Interferon induction
+PXD069844	PRIDE		thermo	33	53.2	BioID	Proximity interaction network of Rho GTPases by BioID in human podocytes
+PXD052745	PRIDE		thermo	57	58.2	TurboID/miniTurbo	Comprehensive Dataset of Interactors for the Entire PARP Family Using TurboID Proximity Labeling
+PXD063142	PRIDE		thermo	29	64.1	TurboID/miniTurbo	TurboID-Mediated Profiling of Glioblastoma-Derived Extracellular Vesicle Cargo Proteins Reveals Mechanisms of Microenvironment Adaptation
+PXD051912	PRIDE		thermo	30	70.4	BioID	DLG1 functions upstream of SDCCAG3 and IFT20 to control ciliary targeting of polycystin-2
+PXD031438	PRIDE		thermo	44	73.7	BioID	HPV16 and HPV42 E6 and E7 proximal interactomics
+PXD029354	PRIDE		thermo+bruker	64	86.7	BioID	Human cell lines pulldown interactions CL-MSMS
+PXD079313	PRIDE		thermo	42	110.2	TurboID/miniTurbo	Systematic mapping of MEK (MEK1, MEK2) interactomes, in WT, inactive, clinically relevant and functional mutations

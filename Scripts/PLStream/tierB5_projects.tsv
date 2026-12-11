@@ -1,0 +1,41 @@
+PXD	repository	MSV	vendor	n_runs	raw_GB	labeling	title
+PXD065058	PRIDE		thermo	10	3.6	BioID	Frizzled4 proximity interactors
+PXD014015	MassIVE	MSV000083857	thermo	10	4.1	BioID	Coordinate Enhancer Reprogramming by GATA3 and AP1 Promotes Phenotypic Plasticity to Achieve Breast Cancer Endocrine Resistance
+PXD064891	MassIVE	MSV000098126	thermo	8	4.9	BioID	PERK protein kinase facilitates keratinocyte collective cell migration by engagement with cell adhesion molecules independent of its kinase activity 
+PXD024168	PRIDE		thermo	10	5.6	TurboID/miniTurbo	Identification of indisulam-mediated DCAF15 interacting proteins by TurboID and shotgun proteomics
+PXD028462	PRIDE		thermo	10	5.7	BioID	Identifying global and mtCU independent MICU1 interactome utilizing BioID2 based proximity labeling and screening
+PXD038327	PRIDE		thermo	8	6.3	BioID	CSE1L and NUP37 proximity labeling in MCF10A cells expressing chimeric ErbB1:ErbB2 receptors
+PXD033693	PRIDE		thermo	16	7.2	BioID	Proximity labelling identifies pro-migratory endocytic recycling cargo and machinery of the Rab4 and Rab11 families
+PXD024295	PRIDE		thermo	6	7.9	APEX	RBM6 proximity interactions (RBM6-APEX)
+PXD052819	PRIDE		thermo	18	8.4	BioID	EPLINÎ± controls integrin recycling from Rab21 endosomes to drive breast cancer cell migration
+PXD030129	PRIDE		thermo	15	9.5	BioID	Mitochondrial antiviral-signalling protein is a client of the BAG6 QC complex
+PXD045530	MassIVE	MSV000092910	thermo	12	10.1	BioID	Discovery of a new Cushings syndrome PKAc mutant that is retained within anchored type I holoenzymes
+PXD030963	PRIDE		thermo	15	10.2	TurboID/miniTurbo	Off the shelf proximity biotinylation using ProtA-TurboID
+PXD048046	PRIDE		thermo	27	10.8	TurboID/miniTurbo	Mapping the interactome of OSCC prognostic-associated proteins NDRG1 and PGK1 through proximity labeling using TurboID
+PXD026926	PRIDE		thermo	12	11.3	TurboID/miniTurbo	Interactome of a TurboID-tagged BRD9 in the presence or absence of IFN-a2
+PXD042986	MassIVE	MSV000092164	thermo	10	11.8	TurboID/miniTurbo	Functional proteomics analyses of human PHRF1
+PXD016404	PRIDE		thermo	14	12.6	BioID	BioID2(Gly40Ser)-SEC22A proximity biotinylation in HeLa cells
+PXD047629	PRIDE		thermo	9	12.7	TurboID/miniTurbo	Zimmerman and Counter TurboID of PAX3-FOXO1 fusion protein
+PXD057627	MassIVE	MSV000096330	thermo	12	13.6	TurboID/miniTurbo	TurboID proximity labeling for EFNB1 in steady state (no stimulation) and under EPHB3 stimulation (+EPHB3)
+PXD011004	PRIDE		thermo	12	14.3	BioID	Map of the Kir2.1 interactome using BioID
+PXD074263	PRIDE		thermo	15	15.9	TurboID/miniTurbo	HEK293T RAMP3-miniTurbo CLR proximity interactome
+PXD017933	PRIDE		thermo	24	16.3	BioID	Identification of AXL interactome by proximity-dependent protein identification (BioID)
+PXD040452	PRIDE		thermo	18	16.6	BioID	Proximity interactome of lymphatic VE-cadherin reveals mechanisms of junctional remodeling and reelin secretion.
+PXD035040	PRIDE		thermo	24	19.5	APEX	APEX2-proximity labelling of small heat shock protein condensates and aggregates
+PXD010487	PRIDE		thermo	22	20.8	BioID	KIN interactome -  Methylation of the DNA/RNA-binding protein Kin17 by METTL22 affects its association with chromatin
+PXD046652	PRIDE		thermo	17	22.2	BioID	FOXA1 proximity labeling reveals novel interactions with NR2C2 in ER+ breast cancer
+PXD063349	PRIDE		thermo	27	24.6	APEX	Inhibitory TIGIT signalling is dependent on activating T cell receptor signalling
+PXD079793	PRIDE		thermo	192	27.1	BioID	BioID proximity proteomics of wild-type and Î”PDZ DVL2 in HEK293 Flp-In T-REx cells
+PXD056299	PRIDE		thermo	24	29.2	TurboID/miniTurbo	Development of a proximity labeling vector to identify protein-protein interactions in human stem cells
+PXD038864	MassIVE	MSV000090908	thermo	48	32.9	BioID	GSK-3 Interactomes from APMS and BioID
+PXD047710	MassIVE	MSV000093628	sciex	20	37.2	BioID	Lu_TP53stability_BioID_P103_6600_VS50
+PXD036405	PRIDE		thermo	16	37.9	BioID	The Eyes Absent family members EYA4 and EYA1 promote PLK1 activation and successful mitosis through tyrosine dephosphorylation: EYA4 BioID
+PXD026758	MassIVE	MSV000087649	sciex	26	50.2	APEX	RasimBarutcu_MingkunWu_et_al_APEX_2021
+PXD039228	MassIVE	MSV000091006	thermo	56	54.8	TurboID/miniTurbo	D-type cyclins determine the activity of DNA mismatch repair in the G1 and S phases of the cell cycle
+PXD015848	PRIDE		thermo	36	62.3	BioID	Upstream ORF-encoded ASDURF is a novel prefoldin-like subunit of the PAQosome
+PXD033846	PRIDE		thermo	48	67.3	APEX	APEX2 proximity labeling of PI(3)P dependent ER and early endosome membrane contact tether proteins
+PXD056693	PRIDE		thermo	40	71.3	APEX	FGF21 regulates ER-stress and the Unfolded Protein Response through Sulfide Signaling
+PXD080046	PRIDE		thermo	36	74.5	TurboID/miniTurbo	Proximity-dependent TurboID labeling screen on the LAMTOR complex
+PXD052930	PRIDE		thermo	48	100.0	APEX	Dynamic Changes in the Proximitome of Neutral Sphingomyelinase-2 (NSM2) in TNFÎ± Stimulated Jurkat Cells
+PXD015918	MassIVE	MSV000084477	thermo	136	186.0	BioID	Mapping the proximity interaction network of the RHO-family GTPases reveals signalling pathways and regulatory mechanisms
+PXD028523	PRIDE		bruker	48	194.9	APEX	Cell-surface tethered promiscuous biotinylators enable comparative small-scale surface proteomic analysis of human extracellular vesicles and cells

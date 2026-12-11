@@ -1,0 +1,41 @@
+PXD	repository	MSV	vendor	n_runs	raw_GB	labeling	title
+PXD017713	PRIDE		thermo	6	3.4	BioID	BioID of SUMOylation-deficient glucocorticoid receptor GR3KR
+PXD073850	MassIVE	MSV000100665	thermo	8	3.9	BioID	ROME BioID2 raw proteomics data from ROME KO manuscript
+PXD049081	PRIDE		thermo	12	5.2	TurboID/miniTurbo	Proximity labelling of mitochondria and endosomes upon mtDNA replication stress.
+PXD041651	MassIVE	MSV000091742	thermo	11	5.4	BioID	Identification of BOC proximity proteins by BioID
+PXD032903	PRIDE		thermo	15	5.9	APEX	VCP-dependent CNN2 proximity proteomics
+PXD055944	PRIDE		thermo	8	6.2	BioID	Identification of proximal proteome of MRAS using BioID in U2OS cells
+PXD004629	PRIDE		thermo	9	7.4	BioID	Cancer proteome and metabolite changes linked to SHMT2
+PXD018676	MassIVE	MSV000085310	thermo	12	7.9	BioID	TBL1XR1 MUTATIONS DRIVE EXTRANODAL LYMPHOMA BY INDUCING A PRO-TUMORIGENIC MEMORY FATE
+PXD013542	PRIDE		thermo	24	8.5	BioID	BMP2K is an inhibitor of erythroid differentiation that restricts endocytosis and SEC16A-dependent autophagy
+PXD033912	PRIDE		thermo	6	9.1	BioID	Systematic Integration of the Cancer Related Genetic Landscape of Eph Receptors and Ephrins with Proteomics Reveals a Functional Crosstalk between EPHB6 and EGF Receptors
+PXD029630	PRIDE		thermo	8	9.9	BioID	CasID on RRM2 promoter region in neuroblastoma
+PXD039042	MassIVE	MSV000090947	sciex	6	10.6	BioID	Kuzmin_Park_c4orf19_BioID_P88_2022
+PXD067345	PRIDE		thermo	10	11.0	TurboID/miniTurbo	Mapping the DPP9 Interactome by Proximity Labeling
+PXD074737	PRIDE		thermo	11	11.0	BioID	Kaiso as a Novel TAZ Interaction Partner Driving Fibrogenesis in Hepatic stellate cells via regulating the long non-coding RNA HIF1A-AS3
+PXD010063	MassIVE	MSV000082444	thermo	20	11.9	BioID	USP7 Regulates Cytokinesis through FBXO38 and KIF20B 
+PXD051557	PRIDE		thermo	12	12.4	APEX	Proximity Labeling and Genetic Screening Reveals the Role of DSG2/Siglec-9 Axis in Suppressing Macrophage Phagocytosis
+PXD043305	PRIDE		thermo	24	13.0	BioID	BioID screen for NRF3 interactors in SCC13 and HaCaT cells
+PXD027734	PRIDE		thermo	19	13.8	BioID	Proximity-biotinylation (BioID) to dissect cytoplasmic p53 signaling networks under nutrient stress
+PXD027122	PRIDE		thermo	6	14.4	TurboID/miniTurbo	GFP TurboID in Human HCT116 cells
+PXD047725	PRIDE		thermo	36	15.2	TurboID/miniTurbo	Proximity labeling reveals dynamic changes in the SQSTM1 protein network
+PXD071781	MassIVE	MSV000093357	thermo	12	16.1	TurboID/miniTurbo	BAD3SA BioID in 2D and 3D MCF10A cell culture
+PXD048366	MassIVE	MSV000093801	thermo	27	17.1	TurboID/miniTurbo	The primate-specific Nedd4-1-NE localizes to late endosomes in response to  amino acids to suppress autophagy
+PXD020165	PRIDE		thermo	15	19.3	BioID	Using BioID2 to map domain specific Ku70 protein interactors
+PXD073804	PRIDE		thermo	28	21.0	APEX	RhoBTB1 Binding Proteins in Placenta Detected by APEX2
+PXD060457	PRIDE		thermo	34	22.0	APEX	TBC1D22B Regulates ER-to-Golgi Trafficking via RAB1B Inactivation and Promotes Oncogenic Programs in Breast Cancer
+PXD031146	PRIDE		thermo	19	25.0	TurboID/miniTurbo	MicroID: A Novel Biotin Ligase Enables Rapid Proximity Ligation Proteomics
+PXD001667	MassIVE	MSV000078991	thermo	80	27.8	BioID	BioID-based identification of SCF-BTrCP1/2 E3 ligase substrates
+PXD030490	MassIVE	MSV000088581	bruker	18	28.0	BioID	Proximity proteomics of C9orf72 dipeptide repeat proteins
+PXD013511	MassIVE	MSV000083685	sciex	28	33.2	BioID	Wigington_CalcineurinPhosphataseSignaling
+PXD020542	PRIDE		thermo	21	34.2	APEX	Proximal proteome and ubiquitination landscape of E3 Ubiquitin Ligase Mindbomb 1
+PXD033756	MassIVE	MSV000089437	sciex	37	41.8	BioID	Segal_14-3-3_interactors_mutants_BioID_P77_VS19
+PXD015554	MassIVE	MSV000084369	thermo	94	48.1	BioID	Go_BioID_humancellmap_HEK293_prediction_2019
+PXD021566	PRIDE		thermo	62	58.1	BioID	The comprehensive interactomes of human adenosine RNA methylases and demethylases revealed by proximity labelling-mass spectrometry.
+PXD051393	PRIDE		thermo	33	58.9	TurboID/miniTurbo	When less is more â€“ A fast TurboID KI approach for high sensitivity endogenous interactome mapping
+PXD051906	PRIDE		thermo	30	70.4	BioID	DLG1 functions upstream of SDCCAG3 and IFT20 to control ciliary targeting of polycystin-2
+PXD053389	PRIDE		thermo	36	73.4	TurboID/miniTurbo	The analysis of human RAF1 proxisome
+PXD036983	PRIDE		thermo	71	75.8	APEX	: Proximity proteomics identifies endothelial cell septins and PAK2 as decisive regulators of actomyosin mediated expulsion of von Willebrand factor.
+PXD031874	PRIDE		thermo	236	100.5	APEX	Trafficking and interactions upon loss of  TECPR2
+PXD005799	MassIVE	MSV000080508	thermo	202	141.7	BioID	Zika Proteomic Interactome
+PXD013668	PRIDE		thermo	1380	233.4	BioID	In vivo identification of GTPase  interactors by mitochondrial relocalizationand proximity biotinylation

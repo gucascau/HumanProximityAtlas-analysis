@@ -1,0 +1,8 @@
+PXD	repository	MSV	vendor	n_runs	raw_GB	labeling	title
+PXD015530	MassIVE	MSV000084359	thermo	68	42.5	BioID	Go_BioID_humancellmap_HEK293_lowSDS_2019
+PXD015531	MassIVE	MSV000084360	thermo	397	213.6	BioID	Go_BioID_humancellmap_HEK293_highSDS_2019
+PXD030970	PRIDE		thermo	9	12.8	BioID	Mass spectrometry-based proteomic comparison of BirA-SMN, BirA-SMN-Y109C and BirA proxisomes.
+PXD036769	MassIVE	MSV000090338	sciex	18	17.8	BioID	Aprosoff,Dyakov_2022_SLX4_BioID
+PXD048043	MassIVE	MSV000093705	thermo	52	55.4	APEX/miniTurbo	Schreiber_2023_VS1_Exploring options for proximity-dependent biotinylation experiments
+PXD067868	PRIDE		thermo	9	13.6	TurboID/miniTurbo	Mapping of the hSOX10 protein interactome in human melanoma
+PXD070586	PRIDE		thermo	24	26.9	TurboID/miniTurbo	Exploration of the proxiOME of large subunit ribosomal proteins reveals Acl1 and Bcl1 as cooperating dedicated chaperones of Rpl1

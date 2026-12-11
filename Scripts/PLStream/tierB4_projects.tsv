@@ -1,0 +1,42 @@
+PXD	repository	MSV	vendor	n_runs	raw_GB	labeling	title
+PXD046472	PRIDE		thermo	7	2.9	TurboID/miniTurbo	The SETD3 interacting protein was identified and screened by TurboID method, and Search for potential histidine methylation modification sites
+PXD051657	PRIDE		thermo	25	3.1	BioID	The human IRE1 in situ proximal signalosome
+PXD042894	PRIDE		thermo	6	4.6	BioID	BioID screen for PRSS35 interactors in human primary fibroblasts
+PXD027983	MassIVE	MSV000087994	thermo	11	4.7	BioID	Houles et al_BioID analysis of ERK1 and ERK2_2021
+PXD046867	PRIDE		thermo	9	5.4	TurboID/miniTurbo	Human Nek2A interactome analysis via TurboID
+PXD003581	MassIVE	MSV000079493	thermo	12	6.0	BioID	P30_VS1_Campbell_RNF146_Feb2016
+PXD023327	MassIVE	MSV000086651	thermo	6	6.1	BioID	DNA damage-induced alternative splicing of p53
+PXD053924	PRIDE		thermo	7	7.6	BioID	Identification of interactors with HCMV pTRS1 using BioID and proteomics
+PXD027480	PRIDE		thermo	6	8.0	BioID	The OTUD6B-LIN28B-MYC axis determines cell cycle progression in multiple myeloma
+PXD083239	PRIDE		thermo	6	8.0	TurboID/miniTurbo	MCL1 may not mediate chemoresistance: Hela Cells
+PXD061451	MassIVE	MSV000097232	thermo	16	9.4	TurboID/miniTurbo	NEDD4L BioID - Hyperosmosis_Rotin-Raught
+PXD067416	PRIDE		thermo	17	9.9	TurboID/miniTurbo	Proximity proteomics of the oncoprotein Î²-catenin
+PXD029960	PRIDE		thermo	12	10.7	TurboID/miniTurbo	Investigating the interactome of TurboID-tagged RABGAP1L in the presence or absence of IFNa2 by proximity labeling proteomics
+PXD064683	PRIDE		thermo	10	10.8	BioID	Kinase activity of DYRK family members is required for regulating primary cilium length, stability and morphology
+PXD019386	PRIDE		thermo	10	11.1	BioID	The OPTN interactome using BioID
+PXD015004	PRIDE		thermo	6	11.8	BioID	MYO19 interacts weakly with Miro2 GTPases on the mitochondrial outer membrane
+PXD037857	PRIDE		thermo	16	12.6	BioID	Identification of proximal interactome of c17orf80 C- and N-terminally tagged with BirA*
+PXD053438	PRIDE		thermo	8	12.9	TurboID/miniTurbo	HeLa Pro-IL-1a TurboID LC-MS/MS
+PXD028229	MassIVE	MSV000088076	thermo	16	13.1	TurboID/miniTurbo	The CP110-CEP97-CEP290 module orchestrates a centriolar satellite2 dependent response to proteotoxic stress
+PXD039694	PRIDE		thermo	8	13.8	TurboID/miniTurbo	KSHV ORF18 TurboID in human iSLK cell lines
+PXD041550	PRIDE		thermo	12	15.0	TurboID/miniTurbo	Identification of DYRK3 interaction partners by immunoprecipitation-MS and TurboID
+PXD028161	PRIDE		thermo	6	16.0	TurboID/miniTurbo	The E3 ubiquitin ligase FBXL6 controls the quality of newly synthesized mitochondrial ribosomal proteins
+PXD026464	PRIDE		thermo	15	18.8	APEX	Spatially restricted proteomics reveals dynamic changes in the caveolin-1 interactome in response to increased membrane tension
+PXD027917	PRIDE		thermo	55	19.2	BioID	A proximity interactome map of the VAC14-FIG4 complex using BioID
+PXD034854	PRIDE		thermo	12	21.5	APEX	Charecterization of  RBM42 interacting proteins in HCT116 cells with and without DNA damage
+PXD081264	MassIVE	MSV000102518	bruker	94	22.6	TurboID/miniTurbo	G4 DNA structures induced by UV radiation: a multi-omic approach
+PXD019226	MassIVE	MSV000085421	thermo	16	23.2	BioID	EDF1 coordinates cellular responses to ribosome collisions
+PXD020003	MassIVE	MSV000085628	sciex	20	27.6	BioID	Kawashima_Phosphorylation_PHLPP1_2020_TripleTOF6600
+PXD038821	PRIDE		bruker	10	29.8	BioID	Endogenous TOM20 proximity labelling: a Swiss-knife for the study of mitochondrial proteins in human cells
+PXD058982	MassIVE	MSV000083695	sciex	28	33.2	BioID	Boni_FGFR1mutations_P127_TripleTOF6600
+PXD013527	MassIVE	MSV000083695	sciex	28	33.2	BioID	Wigington_calcineurinphosphatasesignaling_2019
+PXD036750	PRIDE		thermo	26	42.5	BioID	BoDV-1 phosphoprotein BioID in HEK293
+PXD035989	PRIDE		thermo	78	46.0	BioID	BioID of CD25 mutants in B-cell malignancies
+PXD046431	MassIVE	MSV000093206	thermo+bruker	27	57.9	BioID	Recruitment of FBXO22 for Targeted Degradation of NSD2
+PXD026006	MassIVE	MSV000087424	sciex	58	62.8	BioID	Alerasool_Transcription_Factors_P77_VS18_BioID
+PXD029470	PRIDE		thermo	48	68.2	BioID	PROBER Identifies Proteins Associated with Programable Sequence-Specific DNA in Living Cells
+PXD054245	PRIDE		thermo	240	73.2	BioID	LRP6-BirA proximity labelling proteomics comparing wildtype and AP2 binding motif mutant (YYYF) LRP6 in FlpIn T-REx cells
+PXD068036	PRIDE		thermo	50	76.3	TurboID/miniTurbo	APEX2 and TurboID Define Unique Subcellular Proteomes
+PXD011637	MassIVE	MSV000083121	thermo	176	102.2	BioID	Spatial and proteomic profiling reveals centrosome-independent features of centriolar satellites
+PXD067905	PRIDE		thermo	164	149.6	TurboID/miniTurbo	SHP2 TurboID to identify SHP2 interactors and co-localized protein
+PXD050142	PRIDE		bruker	50	223.5	BioID	Mapping the IMiD-dependent cereblon interactome using BioID-proximity labelling

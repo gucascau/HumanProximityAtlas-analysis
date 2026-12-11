@@ -1,0 +1,3 @@
+[submodule "Scripts/ProxLabToolkit"]
+	path = Scripts/ProxLabToolkit
+	url = https://github.com/gucascau/ProxLabToolkit.git

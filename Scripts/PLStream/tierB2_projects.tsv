@@ -1,0 +1,41 @@
+PXD	repository	MSV	vendor	n_runs	raw_GB	labeling	title
+PXD035416	PRIDE		thermo	12	3.3	BioID	Identification of proximal interactome of BioID2-tagged mitochondrial Top3Î±
+PXD012795	PRIDE		thermo	8	4.0	BioID	Proteomic analysis of Raptor-proximal proteins in U2OS cells
+PXD031870	PRIDE		thermo	7	5.3	BioID	BioID proximity labelling of MAP4K4 interactors in DAOY medulloblastoma cells
+PXD008180	MassIVE	MSV000081703	sciex	6	5.4	BioID	The Functions of the COPII Gene Paralogs SEC23A and SEC23B Are Interchangeable In Vivo
+PXD023911	PRIDE		thermo	9	5.7	BioID	Integrated proteomics-based physical and functional mapping of AXL kinase signaling pathways and inhibitors define its role in cell migration: BioID
+PXD022187	PRIDE		thermo	12	6.5	BioID	BioID HEK293T PAX3-FOXO1 proximity labelling
+PXD025179	PRIDE		thermo	8	7.0	BioID	Interactome of the circadian clock protein PERIOD2 in human U2OS osteosarcoma cells after the resetting of the circadian clock
+PXD078364	PRIDE		thermo	6	7.7	AirID/UltraID/microID	ANXA6 proximity-dependent biotinylation assay using ultraID in HeLa cells
+PXD023034	PRIDE		thermo	6	9.0	BioID	An Unbiased Strategy for Selecting Effective Combinations of Therapeutic Targets Supports the Development of a Novel Bispecific Antibody with Tumor-Suppressing Properties
+PXD006715	PRIDE		thermo	20	9.0	BioID	TRAIP regulates DNA double-strand break-induced ATM activation
+PXD016336	PRIDE		thermo	18	10.1	BioID	BirA*-RAB18 proximity biotinylation in HeLa cells
+PXD007519	MassIVE	MSV000081460	thermo	18	10.4	BioID	UBALD1 and C19Orf53 Interactome
+PXD059476	MassIVE	MSV000096786	thermo	18	10.7	BioID	Wang_Yemelyanov_BioID_alpha_catenin_2024
+PXD051272	PRIDE		thermo	12	11.5	TurboID/miniTurbo	TurboID proximity labelling with protein TRIM52: Identification of biotinylated proteins through pull-down  and label-free quantification
+PXD063066	PRIDE		thermo	6	12.0	BioID	CLUH inhibition by Lipocalin-2 orchestrates mitochondrial disruption and contributes to kidney disease
+PXD035801	PRIDE		thermo	12	12.1	APEX	A Proximity Labeling Strategy Enables Spatial Proteomic Analysis of Inter-organelle Membrane Contacts in Living Cells
+PXD028819	MassIVE	MSV000088166	thermo	24	13.1	BioID	IRS1 proximity-dependent biotin labeling
+PXD022974	PRIDE		thermo	6	13.7	TurboID/miniTurbo	Lamin B1 acetylation slows the G1 to S cell cycle transition through inhibition of DNA repair
+PXD005191	PRIDE		thermo	10	13.9	BioID	DDX54 regulates transcriptome dynamics during DNA damage response, DDX54 BioID
+PXD054962	PRIDE		thermo	12	15.8	BioID	Novel RNA-Targeted Proteomics Approach Leads to the Identification of a Key Role for YBX1 in HCMV Replication
+PXD046126	MassIVE	MSV000093103	sciex	12	16.5	BioID	Hesketh_GIGYF1_P116_Sciex6600_VS11
+PXD014963	MassIVE	MSV000084182	thermo	29	16.6	BioID	The Mitochondrial Protease, Neurolysin, Regulates Respiratory Chain Supercomplex Formation and is Necessary for AML Viability
+PXD025581	PRIDE		thermo	15	19.0	BioID	Screening for Ku70 phosphoS155-dependent proximal proteins
+PXD049317	MassIVE	MSV000094061	thermo	35	21.4	BioID	The co-chaperone DNAJA2 buffers proteasomal degradation of cytosolic proteins with missense mutations
+PXD044689	PRIDE		thermo	24	21.9	TurboID/miniTurbo	Pericyte-specific secretome profiling in hypoxia using TurboID in an in vitro spheroid-model
+PXD050608	MassIVE	MSV000094316	thermo	26	23.0	TurboID/miniTurbo	Nucleolar Pol II interactome reveals TBPL1, PAF1, and Pol I at intergenic rDNA drive rRNA biogenesis_Khosraviani
+PXD073687	PRIDE		thermo	18	27.0	BioID	Domain-selective folding of the tandem Î²-propeller protein Coronin 7 by the chaperonin CCT/TRiC
+PXD046094	MassIVE	MSV000093090	thermo+sciex	24	31.8	BioID	Janer_et_al_ESYT1_mitochondria_ER_contacts_P129
+PXD018582	MassIVE	MSV000085293	thermo	26	32.1	BioID	AXL CONFERS CELL MIGRATION AND INVASION BY HIJACKING A PEAK1-REGULATED FOCAL ADHESION PROTEIN NETWORK
+PXD047899	PRIDE		thermo	24	35.6	BioID	BioID-MS of TBX3-proximal proteins in HEK293T cells
+PXD005758	PRIDE		thermo	46	39.7	APEX	A method for spatially and temporally resolved protein network interrogation in living cells
+PXD015528	MassIVE	MSV000084357	thermo	94	49.1	BioID	Go_BioID_humancellmap_HEK293_ER-mito_candidates_2019
+PXD008248	MassIVE	MSV000081725	thermo	168	55.9	BioID	MYC-mutants BioID
+PXD053263	MassIVE	MSV000095096	thermo	94	62.5	TurboID/miniTurbo	Characterization of PROTAC specificity and endogenous protein interactomes using ProtacID
+PXD010009	MassIVE	MSV000082430	sciex	42	67.9	BioID	SamavarchiTehrani_P112_VS4_Viral_BioID_Benchmark_human
+PXD053581	PRIDE		thermo	98	71.4	TurboID/miniTurbo	p97/VCP is required for piecemeal autophagy of aggresomes
+PXD028561	PRIDE		thermo	41	82.7	BioID	Glucose dissociates DDX21 dimers to regulate mRNA splicing and promote epidermal differentiation
+PXD045482	PRIDE		thermo	99	90.1	TurboID/miniTurbo	Proximal proteins of the type I interferon signaling cascade
+PXD019450	PRIDE		thermo	96	135.1	BioID	TLK2-associated intellectual disability: report of six novel cases and molecular characterization of p.(Asp551Gly) and p.(Ser617Leu) variants
+PXD082299	MassIVE	MSV000102754	bruker	40	246.4	APEX/FlexID/TurboID	Comparison of Proximity Labeling Proteomic Techniques on Molecular Glues
