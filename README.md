@@ -197,4 +197,4 @@ If you use this code or the atlas, please cite the paper (reference to be added)
 
 ## License
 
-MIT; see `LICENSE`.
+MIT; see `LICENSE`. ProxLabToolkit (submodule) is also released under the MIT License.
