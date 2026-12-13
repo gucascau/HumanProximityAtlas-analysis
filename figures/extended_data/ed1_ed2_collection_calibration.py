@@ -13,9 +13,10 @@ ED_calibration (Extended Data Fig. 2) - calibration in detail
     positives).
  e  pooled spike-in false-discovery rate, all comparisons vs comparisons with exchangeable controls (source null split
     with <= 5 ProxLabToolkit calls).
- f  missing-value rule: change in six measures with the detection-limit-aware rule (partial_mnar) relative to the
-    earlier rule (kNN imputation of all missing values), same data; oriented so that right = better
-    (fig3_main.rule_change).
+ f  missing-value rule: the detection-limit-aware rule (partial_mnar, default) vs kNN-only and MinProb-only
+    imputation, all under the final toolkit statistics on the same 260 spike-in and 260 null splits
+    (Results/Benchmark/rerun_final_rules, from rerun_impute_final.R + rerun_eval_final_rules.py). Five measures, each
+    rule's value with a bootstrap 95% CI (rule_compare_final); paired differences vs the default in the source data.
 Methods shown are those of Fig. 2 (component scores of the toolkit hidden).
 Inputs: Results/Benchmark/{benchmark_null,null,spike,spikein_per_comparison,benchmark_summary}.tsv;
         integrated/tables/bait_binding_summary.tsv; integrated/temporal_holdout/project_dates.tsv
@@ -168,13 +169,57 @@ def ed_collection():
 
 # ---------------------------------------------------------------------------------------------- ED calibration
 TKS = bf.TK_SENS                                                   # toolkit, sensitive setting (q <= 0.10)
-SHORT_RULE = {"Spike-in sensitivity, default threshold": "Sensitivity, default threshold",
-              "Spike-in sensitivity, matched error": "Sensitivity, matched error",
-              "Spike-in FDR, default threshold": "Spike-in FDR (reduction)",
-              "False calls per null comparison": "Null false calls (reduction)",
-              "Localization-consistent calls, matched error": "Localization-consistent calls",
-              "Cross-study reproduced calls, matched error": "Cross-study reproduced calls"}
 NM_GREY, NM_GREY_D = "#bdbcb6", "#8a8983"
+
+
+RULE_LAB = {"partial_mnar": "Detection-limit-aware (default)", "minprob": "MinProb only", "knn": "kNN only"}
+RULE_MEAS = [("sens_default", "Sensitivity,\ndefault threshold"),
+             ("sens_matched5", "Sensitivity,\nmatched error"),
+             ("fdr_pooled", "Spike-in FDR"),
+             ("null_frac_any", "Null comparisons\nwith a call"),
+             ("sens_absent", "Recovery, proteins\nabsent from controls")]
+
+
+def rule_compare_final(n_boot=2000, seed=1):
+    """Panel f: each missing-value rule's value for five measures, with bootstrap 95% CIs, plus the paired difference
+    (default minus alternative) and its CI. Units resampled: spike-in splits for the spike-in measures, null splits
+    for the null measure; the same resamples are used for every rule (paired). The matched-error cut-off of each
+    rule (5 false calls per null split, rerun_eval_final_rules.py) is held fixed."""
+    d = f"{BM}/rerun_final_rules"
+    ps = pd.read_csv(f"{d}/per_split.tsv", sep="\t")
+    nl = pd.read_csv(f"{d}/null_per_split.tsv", sep="\t").set_index("null")
+    rules = list(RULE_LAB)
+    per = {r: ps[ps.rule == r].set_index("split").sort_index() for r in rules}
+    idx = per["partial_mnar"].index
+    cols = ["tp", "fp", "tp5", "n", "tp_all missing", "n_all missing"]
+    S = {r: per[r].loc[idx, cols].to_numpy(float) for r in rules}
+    N = {r: nl[r].to_numpy(float) for r in rules}
+
+    def meas(r, i, j):
+        x, nc = S[r][i].sum(0), N[r][j]
+        return np.array([x[0] / x[3], x[2] / x[3], x[1] / max(1, x[0] + x[1]), (nc > 0).mean(), x[4] / max(1, x[5])])
+
+    ns, nn = len(idx), len(N["partial_mnar"])
+    est = {r: meas(r, np.arange(ns), np.arange(nn)) for r in rules}
+    rng = np.random.default_rng(seed)
+    bs = {r: [] for r in rules}
+    for _ in range(n_boot):
+        i, j = rng.integers(0, ns, ns), rng.integers(0, nn, nn)
+        for r in rules:
+            bs[r].append(meas(r, i, j))
+    bs = {r: np.array(v) for r, v in bs.items()}
+    rows = []
+    for r in rules:
+        for k, (m, _) in enumerate(RULE_MEAS):
+            dif = bs["partial_mnar"][:, k] - bs[r][:, k]
+            rows.append(dict(rule=r, measure=m, value=est[r][k], ci_lo=np.percentile(bs[r][:, k], 2.5),
+                             ci_hi=np.percentile(bs[r][:, k], 97.5),
+                             default_minus_rule=est["partial_mnar"][k] - est[r][k],
+                             diff_ci_lo=np.percentile(dif, 2.5) if r != "partial_mnar" else np.nan,
+                             diff_ci_hi=np.percentile(dif, 97.5) if r != "partial_mnar" else np.nan,
+                             bootstrap_unit="null split" if m == "null_frac_any" else "spike-in split",
+                             n_units=nn if m == "null_frac_any" else ns))
+    return pd.DataFrame(rows)
 
 
 def nm_colour(m):
@@ -229,10 +274,7 @@ def ed_calibration():
     order = summ.loc[shown].sort_values("null_mean_calls").index.tolist()
     s_order = [m for m in order if m in set(spk.method)]
     t = nul[nul.method == TK]
-    spec3 = importlib.util.spec_from_file_location("f3", f"{HERE}/../panels/fig3_main.py")
-    f3 = importlib.util.module_from_spec(spec3)
-    spec3.loader.exec_module(f3)
-    rc = f3.rule_change(new_root=f"{BM}/pre_brown")           # rule effect under the same (earlier) statistics
+    rc = rule_compare_final()                                  # default rule vs kNN-only / MinProb-only (final stats)
 
     with plt.rc_context():
         nm_rc()
@@ -322,20 +364,28 @@ def ed_calibration():
         nm_style(ax)
         n_ex = int(spk[spk.method == TK].exch.sum())
 
-        # f  missing-value rule
+        # f  missing-value rule: each rule's value with 95% CI
         axf = ax = fig.add_subplot(gs[1, 2])
-        y = np.arange(len(rc))[::-1]
-        ax.barh(y, rc.improvement * 100, color=[NM_NAVY[3] if v > 0 else NM_GREY for v in rc.improvement],
-                height=0.62, lw=0)
-        for yi, v in zip(y, rc.improvement):
-            ax.text(v * 100 + (0.6 if v >= 0 else -0.6), yi, f"{v * 100:+.0f}%", va="center",
-                    ha="left" if v >= 0 else "right", fontsize=5.5, color=NM_INK)
-        ax.set_yticks(y)
-        ax.set_yticklabels([SHORT_RULE.get(m_, m_) for m_ in rc.measure], fontsize=5.5)
-        ax.axvline(0, color=NM_AXIS, lw=0.5)
-        ax.set_xlim(min(0, rc.improvement.min() * 100 - 4), rc.improvement.max() * 100 + 8)
-        ax.set_ylim(-0.6, len(rc) - 0.4)
-        ax.set_xlabel("Change with the detection-limit-\naware missing-value rule (%)")
+        y0 = np.arange(len(RULE_MEAS))[::-1].astype(float)
+        sty = {"partial_mnar": dict(marker="o", color=NM_NAVY[3], off=0.24),
+               "minprob": dict(marker="s", color=NM_NAVY[1], off=0.0),
+               "knn": dict(marker="^", color=NM_GREY_D, off=-0.24)}
+        for r, st in sty.items():
+            q = rc[rc.rule == r].set_index("measure").loc[[m for m, _ in RULE_MEAS]]
+            yy = y0 + st["off"]
+            ax.errorbar(100 * q.value, yy, xerr=[100 * (q.value - q.ci_lo), 100 * (q.ci_hi - q.value)], fmt="none",
+                        ecolor=st["color"], elinewidth=0.6, capsize=1.2, capthick=0.6, zorder=2)
+            ax.scatter(100 * q.value, yy, marker=st["marker"], s=10, color=st["color"], lw=0, zorder=3,
+                       label=RULE_LAB[r])
+        for yi in y0[:-1] - 0.5:
+            ax.axhline(yi, color="#e6e5e0", lw=0.4, zorder=0)
+        ax.set_yticks(y0)
+        ax.set_yticklabels([lab for _, lab in RULE_MEAS], fontsize=5.5)
+        ax.set_ylim(-0.55, len(RULE_MEAS) - 0.45)
+        ax.set_xlim(0, 100 * rc.ci_hi.max() + 4)
+        ax.xaxis.set_major_locator(mt.MultipleLocator(10))
+        ax.set_xlabel("Value (%)")
+        ax.legend(**{**KEY, "ncol": 1, "fontsize": 5})
         nm_style(ax)
 
         # letters at a common height per row, above the keys
@@ -362,7 +412,7 @@ def ed_calibration():
                 tk_fdr_all=round(fd.loc[TK, "all"], 4), tk_fdr_exch=round(fd.loc[TK, "exchangeable"], 4),
                 tks_fdr_all=round(fd.loc[TKS, "all"], 4) if TKS in fd.index else None,
                 tks_fdr_exch=round(fd.loc[TKS, "exchangeable"], 4) if TKS in fd.index else None, n_exch=n_ex,
-                n_spike=int((spk.method == TK).sum()), rule=rc.set_index("measure").improvement.round(3).to_dict())
+                n_spike=int((spk.method == TK).sum()), rule=rc.pivot(index="measure", columns="rule", values="value").round(4).to_dict())
 
 
 def main():
