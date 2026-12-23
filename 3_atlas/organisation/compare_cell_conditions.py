@@ -35,6 +35,7 @@ import pandas as pd  # noqa: E402
 from scipy.stats import fisher_exact, kruskal, mannwhitneyu, spearmanr  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import metadata_curation  # noqa: E402  (3_atlas/assembly)
 from compare_technologies import (ADJ_P, BACKGROUND, LOGFC, OTHER, SLOTS, calls,  # noqa: E402
                                   composition_tests, style)
 
@@ -138,10 +139,22 @@ def contexts(summ):
                 line, src = hits[0], "project text"
             elif hits:
                 src = "project text: several (" + ", ".join(hits[:4]) + ")"
+        # 2026-12-23: the authors' curated project cell lines (metadata_curation.py) take precedence. One curated
+        # line -> every comparison of the project; several -> keep the inferred line if it is one of them, else unknown.
+        cur = metadata_curation.cell_lines(r.PXD_ID)
+        grp = GROUP.get(line, "unknown")
+        if len(cur) == 1:
+            line, src, grp = cur[0], metadata_curation.SOURCE, metadata_curation.cell_group(cur[0])
+        elif cur:
+            cg = {metadata_curation.cell_group(c) for c in cur}
+            if line and GROUP.get(line) in cg:
+                src = f"{src}; consistent with curated ({';'.join(cur)})"
+            else:
+                line, src, grp = "", f"curated: several ({';'.join(cur)}), comparison not resolved", "unknown"
         rows.append(dict(comparison_id=r.comparison_id, bait_gene=r.bait_gene, PXD_ID=r.PXD_ID,
                          technology=r.technology, bait_condition=r.bait_condition,
                          condition=condition(r.bait_condition, r.bait_gene), cell_line=line or "unknown",
-                         cell_line_group=GROUP.get(line, "unknown"), cell_line_source=src or "none"))
+                         cell_line_group=grp if line else "unknown", cell_line_source=src or "none"))
     return pd.DataFrame(rows)
 
 

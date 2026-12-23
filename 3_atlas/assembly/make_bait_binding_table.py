@@ -99,7 +99,10 @@ def experiment_meta(comp):
                          technology=tech, enzyme_detail=detail, bait_condition=d.group1_name,
                          control_conditions=d.controls, n_bait_samples=len(g1), n_control_samples=len(g2),
                          bait_samples=",".join(g1), control_samples=",".join(g2), control_selection=choice))
-    return pd.DataFrame(rows).set_index("comparison_id")
+    meta = pd.DataFrame(rows).set_index("comparison_id")
+    # 2026-12-23: technology, enzyme detail and repository curated by the authors (Supplementary Table 1)
+    import metadata_curation
+    return metadata_curation.apply_to_comparisons(meta)
 
 
 def main():

@@ -312,7 +312,7 @@ def ed_organisation():
     ax.set_yticks(y)
     ax.set_yticklabels([f"{r.bait_gene}{'*' if r.same_study else ''} ({r.tech_A}/{r.tech_B})"
                         for r in t.itertuples()], fontsize=5)
-    ax.set_xlim(-0.05, 0.75)
+    ax.set_xlim(min(-0.05, float(t[["jaccard", "logFC_spearman"]].min().min()) - 0.05), 0.75)   # rho can be negative (TP53, 2026-12-23)
     ax.set_xlabel("Agreement between enzymes", fontsize=5.5)
     ax.legend(fontsize=5, frameon=False, loc="upper center", bbox_to_anchor=(0.3, -0.2), ncol=1)
     LET.append((ax, "e"))

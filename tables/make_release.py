@@ -78,6 +78,10 @@ def main():
 
     # ------------------------------------------------------------------------------------------ 1 experiments
     proj = pd.read_csv(f"{IN}/tables/project_summary.tsv", sep="\t")
+    # comparisons in the atlas = rows of bait_binding_summary (PXD058982, a re-deposit of PXD013527, passed QC but is
+    # left out of the atlas; its QC-passing comparisons were reported as in the atlas until 2026-12-23)
+    n_atlas = pd.read_csv(f"{IN}/tables/bait_binding_summary.tsv", sep="\t").PXD_ID.value_counts()
+    proj["comparisons_qc_pass"] = proj.PXD.map(n_atlas).fillna(0).astype(int)
     write(proj, "1_experiments/projects.tsv", 1, {
         "project": ("PXD", "ProteomeXchange (PXD) or MassIVE (MSV) identifier; WT1Proximity = this study"),
         "collection": ("collection", "Source collection of the raw data: PLStream (public), PLStream_curated, "
@@ -125,7 +129,10 @@ def main():
 
     allc = pd.read_csv(f"{B}/Results/Benchmark/all_comparisons.tsv", sep="\t")
     allc = allc[~allc.comparison_id.str.contains("PXD058982")]   # duplicate deposition, excluded throughout
-    exc = allc[allc.set == "failed toolkit QC"]
+    exc = allc[allc.set == "failed toolkit QC"].copy()
+    import metadata_curation   # 2026-12-23: bait labels corrected by the authors ('_controls' etc. = not a bait run)
+    fix = metadata_curation.excluded_bait_genes()
+    exc["bait_gene"] = exc.comparison_id.map(fix).fillna(exc.bait_gene)
     reason = {"bait_not_enriched": "bait not among the called proteins", "high_frac_DEP": "> 50% of proteins called",
               "no_DEPs": "no proteins called"}
     write(exc, "1_experiments/comparisons_excluded.tsv", 1, {

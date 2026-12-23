@@ -207,8 +207,10 @@ def st1():
 # ---------------------------------------------------------------------------------------------------------- ST2-ST5, ST7
 def st_release(name, title, about, files):
     sheets = []
-    for f, s, d in files:
+    for f, s, d, *drop in files:
         df = rel(f)
+        if drop:   # columns left out of the manuscript table (still in the release tsv)
+            df = df.drop(columns=[c for c in drop[0] if c in df.columns])
         sheets.append((s, df, rel_cols(f, df), d))
     write(name, title, about + [RULE, "Human Proximity Atlas v1.0 (release package: tab-separated versions and the data "
                                       "dictionary)."], sheets)
@@ -218,9 +220,12 @@ def st2():
     st_release("ST1_projects_and_comparisons", "Projects and comparisons in the atlas",
                ["Public proximity-labeling projects and this study's WT1 experiment, the bait-versus-control comparisons "
                 "built from them, and the comparisons excluded by quality control with the reason."],
-               [("1_experiments/projects.tsv", "projects", "projects with ProteomeXchange or MassIVE identifiers"),
+               # 2026-12-23: 'collection' dropped from the projects and excluded sheets, as in the authors' curated ST1
+               [("1_experiments/projects.tsv", "projects", "projects with ProteomeXchange or MassIVE identifiers",
+                 ["collection"]),
                 ("1_experiments/comparisons.tsv", "comparisons", "comparisons in the atlas"),
-                ("1_experiments/comparisons_excluded.tsv", "comparisons_excluded", "comparisons excluded by QC")])
+                ("1_experiments/comparisons_excluded.tsv", "comparisons_excluded", "comparisons excluded by QC",
+                 ["collection"])])
 
 
 CALL_DROP = ["project", "collection", "technology", "bait_condition", "protein_name", "protein_function_class",

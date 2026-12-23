@@ -4,7 +4,8 @@ comparisons run / passing QC, bait genes, binding pairs, published-support enric
 authors, reliability tier.
 Inputs: bait_index.tsv (all comparisons), integrated/tables/bait_binding_summary.tsv (QC-passing),
 cell_condition_comparison/comparison_context.tsv, sensitivity/project_tiers.tsv,
-author_comparison/author_comparison_by_project.tsv, Datasets/Annotations/project_pmids.tsv.
+author_comparison/author_comparison_by_project.tsv, Datasets/Annotations/project_pmids.tsv; curated values from
+metadata_curation.py (2026-12-23) replace repository, MassIVE ID, PubMed ID, technology and cell line.
 Output: Results/BaitInteractomes/integrated/tables/project_summary.{tsv,xlsx}
 Usage: python3 make_project_summary.py
 """
@@ -26,7 +27,8 @@ def main():
     ctx = pd.read_csv(f"{IN}/cell_condition_comparison/comparison_context.tsv", sep="\t")
     tiers = pd.read_csv(f"{IN}/sensitivity/project_tiers.tsv", sep="\t").set_index("project")
     auth = pd.read_csv(f"{IN}/author_comparison/author_comparison_by_project.tsv", sep="\t").set_index("PXD")
-    pm = pd.read_csv(f"{B}/Datasets/Annotations/project_pmids.tsv", sep="\t", dtype=str).set_index("PXD")
+    pmf = f"{IN}/annotation/project_pmids_curated.tsv"   # 2026-12-23: authors' curated PMIDs (curate_project_pmids.py)
+    pm = pd.read_csv(pmf if _os.path.exists(pmf) else f"{B}/Datasets/Annotations/project_pmids.tsv", sep="\t", dtype=str).set_index("PXD")
 
     run = idx.groupby("PXD").agg(collection=("collection", lambda x: ";".join(sorted(set(x)))),
                                  comparisons_run=("comparison", "size"),
@@ -51,6 +53,16 @@ def main():
     t["recall_vs_authors"] = t.index.map(auth.recall)
     t.loc[t.index.isin(DUP), "tier_basis"] = "re-deposit of " + t.loc[t.index.isin(DUP), "project_counted_as"]
     t.loc[t.comparisons_qc_pass == 0, "tier_basis"] = "no QC-passing comparison"
+    # 2026-12-23: repository, MassIVE ID, PubMed ID, technology and cell line curated by the authors (Supplementary
+    # Table 1, metadata_curation.py); they replace the derived values for every project, QC-passing or not.
+    import metadata_curation
+    cur = metadata_curation.projects()
+    for col, src in (("repository", "repository"), ("MassIVE_ID", "MassIVE_id"), ("pmid", "pubmed_id"),
+                     ("technology", "technology"), ("cell_line", "cell_line")):
+        v = t.index.to_series().map(cur[src]).fillna("")
+        t.loc[v != "", col] = v[v != ""]
+        if col == "cell_line":
+            t.loc[v != "", "cell_line_source"] = metadata_curation.SOURCE
     cols = ["collection", "repository", "MassIVE_ID", "pmid", "technology", "cell_line", "cell_line_source",
             "comparisons_run", "comparisons_done", "comparisons_qc_pass", "qc_flags", "bait_genes_run",
             "bait_genes_qc_pass", "binding_pairs", "median_binding_per_comparison", "support_odds_ratio",

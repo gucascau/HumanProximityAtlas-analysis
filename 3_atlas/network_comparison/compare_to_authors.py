@@ -41,7 +41,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     m, ens = ab.symbol_mapper()
     ref = ab.load_references(m, ens)
-    pm = pd.read_csv(f"{B}/Datasets/Annotations/project_pmids.tsv", sep="\t", dtype=str)
+    pmf = f"{IN}/annotation/project_pmids_curated.tsv"   # 2026-12-23: authors' curated PMIDs (curate_project_pmids.py)
+    pm = pd.read_csv(pmf if os.path.exists(pmf) else f"{B}/Datasets/Annotations/project_pmids.tsv", sep="\t", dtype=str)
     pm = pm[(pm.n_biogrid_bait_records.astype(int) > 0) & pm.biogrid_systems.str.contains("Proximity Label-MS", na=False)]
     pm = pm[~pm.PXD.isin(DROP)]
 

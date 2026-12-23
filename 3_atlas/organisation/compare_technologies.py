@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Compare labelling technologies for bait genes profiled with two of them (QC-passing comparisons).
 
-Per gene x technology one representative comparison (bait in its own top 10, then most binding
-proteins; else best bait rank). Binding protein = adj. P <= ADJ_P and logFC > LOGFC, bait excluded.
+Per gene x technology one representative comparison with >= 1 binding protein (bait in its own top 10, then most
+binding proteins; else best bait rank). Binding protein = adj. P <= ADJ_P and logFC > LOGFC, bait excluded.
 Per gene (technology A vs B):
   overlap      universe = proteins TESTED in both comparisons; Fisher exact test (one-sided, greater)
                of binding in A vs binding in B -> odds ratio, P; Jaccard
@@ -56,7 +56,9 @@ def composition_tests(gene, ta, tb, a_set, b_set, cls, kind):
     ca = cls.reindex(sorted(a_set)).fillna("Other/unclassified").value_counts()
     cb = cls.reindex(sorted(b_set)).fillna("Other/unclassified").value_counts()
     tab = pd.concat([ca, cb], axis=1, keys=[ta, tb]).fillna(0).astype(int)
-    chi_p = chi2_contingency(tab.values)[1] if (tab.sum(axis=1) > 0).sum() > 1 else np.nan
+    # chi-square only on non-empty rows and columns (one enzyme can have no calls in a class set; 2026-12-23)
+    t2 = tab.loc[tab.sum(axis=1) > 0, tab.sum(axis=0) > 0]
+    chi_p = chi2_contingency(t2.values)[1] if t2.shape[0] > 1 and t2.shape[1] > 1 else np.nan
     rows = []
     for c in tab.index:
         x = [[tab.loc[c, ta], len(a_set) - tab.loc[c, ta]], [tab.loc[c, tb], len(b_set) - tab.loc[c, tb]]]
@@ -70,6 +72,9 @@ def composition_tests(gene, ta, tb, a_set, b_set, cls, kind):
 def main():
     os.makedirs(OUT, exist_ok=True)
     summ = pd.read_csv(f"{IN}/tables/bait_binding_summary.tsv", sep="\t")
+    # only comparisons with at least one called protein besides the bait can represent an enzyme (2026-12-23: the
+    # curated labels make two CTNNB1 TurboID comparisons of PXD067416, with no calls, the only TurboID ones)
+    summ = summ[summ.n_binding_proteins > 0]
     ann = pd.read_csv(f"{IN}/annotation/protein_function_classes.tsv", sep="\t").set_index("gene")
     multi = summ.groupby("bait_gene").technology.nunique()
     genes = sorted(multi[multi >= 2].index)
