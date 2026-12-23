@@ -44,11 +44,11 @@ HIGHLIGHT = [DARK, "#0072B2", "#56B4E9", "#9db3cc", "#882255", "#009E73"]     # 
 OTHER = "#c9c7bf"
 # short names for the axes (fallback: full name)
 SL = {"Chromatin / transcriptional co-regulators": "Chromatin / co-regulators",
-      "Nucleoplasm (TF baits, SWI/SNF)": "Nucleoplasm (TF, SWI/SNF)",
+      "Nucleoplasm / proteasome (TF baits)": "Nucleoplasm (TF baits)",
       "Nucleoplasm / chromatin modifiers": "Nucleoplasm / chromatin modifiers",
       "hnRNP / mRNA processing": "hnRNP / mRNA processing",
-      "Mito. membranes (outer, inner, IMS)": "Mito. membranes", "Mito. matrix / mitoribosome": "Mito. matrix",
-      "Cytosol, broadly bound (ribosomal)": "Cytosol (ribosomal)", "Nucleolus / ribosome biogenesis": "Nucleolus",
+      "Mito. outer membrane": "Mito. outer memb.", "Mito. inner membrane / IMS": "Mito. inner memb.", "Mito. matrix / mitoribosome": "Mito. matrix",
+      "Nucleoplasm / DNA damage (PARP baits)": "DNA damage (PARP)", "Nucleolus / ribosome biogenesis": "Nucleolus",
       "Stress granule / P-body": "Stress granule / P-body", "Cytosol (signalling, actin)": "Cytosol (signalling)",
       "Centrosome / cilium / cytoskeleton": "Centrosome / cilium", "Cytosolic ribosome / mRNA turnover":
       "Ribosome / mRNA turnover", "Endolysosome / Golgi / vesicles": "Endolysosome / Golgi",
@@ -110,12 +110,13 @@ def main(network_only=False):
     # b enrichment
     ax_b = fig.add_subplot(r2[0])
     e = pd.concat([enr.head(6), enr.tail(3)]).drop_duplicates("neighbourhood")
+    e = e.assign(fold=e.fold.clip(lower=1 / 16))      # 0 called: drawn at the floor, labelled 0x
     y = np.arange(len(e))[::-1]
     ax_b.barh(y, np.log2(e.fold), 0.62, color=[col(n) for n in e.neighbourhood], lw=0)
     for yi, r in zip(y, e.itertuples()):
         star = "***" if r.FDR < 0.001 else "**" if r.FDR < 0.01 else "*" if r.FDR < 0.05 else ""
         xx = np.log2(r.fold)
-        ax_b.text(xx + (0.1 if xx >= 0 else -0.1), yi, f"{r.fold:.1f}× {star}", va="center",
+        ax_b.text(xx + (0.1 if xx >= 0 else -0.1), yi, f"{0 if r.fold <= 1 / 16 else r.fold:.1f}× {star}", va="center",
                   ha="left" if xx >= 0 else "right", fontsize=5.0, color=INK2)
     ax_b.axvline(0, color=GREY_D, lw=0.5)
     ax_b.set_yticks(y)

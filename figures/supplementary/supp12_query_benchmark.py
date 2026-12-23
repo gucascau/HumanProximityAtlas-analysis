@@ -91,6 +91,9 @@ def arrow(ax, p, q):
 
 
 def panel_a(ax):
+    import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), ".."))
+    from atlas_counts import atlas_counts
+    A = atlas_counts()
     ax.axis("off")
     ax.set_title("a  Projecting a new experiment into the atlas", **TL)
     ax.text(0.15, 0.95, "Input (any pipeline)", ha="center", fontsize=5.5, fontweight="bold", color=INK, transform=ax.transAxes)
@@ -98,7 +101,7 @@ def panel_a(ax):
     ys, h = [0.66, 0.43, 0.20], 0.18
     for y, t in zip(ys, ["Called proteins", "+ score\n(log2FC, SaintScore ...)", "+ all tested proteins\n(own background)"]):
         box(ax, 0.0, y, 0.30, h, t, NAVY[0], fs=5.0)
-    box(ax, 0.38, 0.38, 0.25, 0.30, "Atlas map\n20 neighbourhoods\n7,023 proteins\n512 bait genes", NAVY[3], fs=5.0,
+    box(ax, 0.38, 0.38, 0.25, 0.30, f"Atlas map\n20 neighbourhoods\n{A['map_proteins']:,} proteins\n{A['map_baits']} bait genes", NAVY[3], fs=5.0,
         color="white")
     for y in ys:
         arrow(ax, (0.305, y + h / 2), (0.375, 0.53))
@@ -108,8 +111,8 @@ def panel_a(ax):
         arrow(ax, (0.635, 0.53), (0.695, y + oh / 2))
     ax.text(0.505, 0.24, "web browser (no upload)\nor command line", ha="center", va="center", fontsize=4.8, color=INK2,
             transform=ax.transAxes, style="italic")
-    ax.text(0.0, -0.04, "Benchmark: each of 85 projects held out in turn, the map refitted without it, and its 696 "
-            "comparisons projected", fontsize=5.0, color=INK, transform=ax.transAxes)
+    ax.text(0.0, -0.04, f"Benchmark: each of {A['projects']} projects held out in turn, the map refitted without it, and its "
+            f"{A['comparisons']} comparisons projected", fontsize=5.0, color=INK, transform=ax.transAxes)
 
 
 def panel_b(ax, main):

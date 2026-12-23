@@ -84,6 +84,8 @@ Settings, all optional:
 | `PYTHON` | Python interpreter used by the shell drivers | `python3` |
 | `CONDA_BASE` | conda installation, for scripts that activate an environment | `conda info --base` |
 
+`reference_v1_published/` (in this repository; read from `HPA_ROOT`) holds the NMF prey weights and bait clusters of the first published map. `4_proximity_map/proximity_map.py` and `3_atlas/organisation/bait_heatmaps.py` renumber new NMF components and bait clusters to match them, so curated neighbourhood and cluster names stay attached to the same content; if you set `HPA_ROOT` elsewhere, copy or link this folder there.
+
 Python and R scripts find the other scripts they load from their own location. SLURM log paths in the `#SBATCH` headers are relative to the folder the job is submitted from.
 
 ## Input data
@@ -116,6 +118,7 @@ The drivers in `pipelines/` record the order in which the steps were run; each s
 | Test datasets | `1_reprocessing/test_datasets/`: `submit_all.sh`, `make_manifests.py`, `prepare_toolkit_inputs.py`, `run_saint.py` |
 | ProxLabToolkit on every comparison | `1_reprocessing/test_datasets/run_toolkit_array.sh` → `run_toolkit_comparison.R`; final rule: `1_reprocessing/rescoring/rerun_impute_array.sh`, `rerun_consensus_array.sh`; WT1: `1_reprocessing/wt1/run_wt1_vs_mock.sh` |
 | 2. Benchmark | `pipelines/run_benchmarks.sh`, then `pipelines/post_robust_chain.sh`; comparison methods in `2_benchmark/comparison_methods/`; ED Fig. 2 variants in `2_benchmark/rule_variants/` (`impute_variants_array.sh`, `impute_eval.py`, `rerun_eval_robust_vs_brown.py`; ED Fig. 2f missing-value rule comparison: `rerun_impute_final_array.sh`, then `rerun_eval_final_rules.py`) |
+| Comparison curation | `3_atlas/assembly/apply_comparison_curation.py`, run once before the atlas: removes five comparisons that are not proximity labelling (AP-MS, co-IP, control vs control, mismatched controls) and relabels one bait |
 | 3. Atlas and 4. map | `pipelines/rebuild_atlas.sh A`, then `pipelines/rebuild_atlas.sh B`; `pipelines/rebuild_map_fig5.sh` (k sweep, stability, disease) |
 | Integration benchmarks | `4_proximity_map/method_benchmark.py`, `size_matched_benchmark.py`, `hcm_vs_atlas.py`, `integration_gain_details.py` |
 | Scoring and QC dependence | `pipelines/rerun_ed7_8.sh` (`scoring_atlas_benchmark.py`, `atlas_qc_variant.py`, `default_threshold_atlas.py`, `2_benchmark/qc_sensitivity_benchmark.py`) |
@@ -159,8 +162,9 @@ The figure scripts read the outputs of the analysis stages above (including tabl
 | Supplementary Fig. 8 | Graph-based communities reproduce the map neighbourhoods | `figures/supplementary/supp8_graph_communities.py` |
 | Supplementary Fig. 11 | The atlas in the human pan-tissue and pan-cancer proteome (PXD063370) | `figures/supplementary/supp11_tissue_proteome.py` |
 | Supplementary Fig. 12 | Projecting new experiments into the atlas: project hold-out benchmark | `figures/supplementary/supp12_query_benchmark.py` |
-| Supplementary Fig. 13 | WT1 query: data quality and robustness | `figures/supplementary/supp13_wt1_query.py` |
-| Supplementary Fig. 14 | WT1 query: weak-component sensitivity and atlas-assisted candidate ranking | `figures/supplementary/supp14_wt1_ranking.py` |
+| Supplementary Fig. 13 | WT1 wet-lab validation (experimental figure, no script) | |
+| Supplementary Fig. 14 | WT1 query: data quality and robustness | `figures/supplementary/supp14_wt1_query.py` |
+| Supplementary Fig. 15 | WT1 query: weak-component sensitivity and atlas-assisted candidate ranking | `figures/supplementary/supp15_wt1_ranking.py` |
 
 Output file names inside `Results/` keep the working names used during the analysis (for example `Fig4_main.pdf` for Fig. 3). `make_figure_set.py` renames them to the manuscript numbers.
 

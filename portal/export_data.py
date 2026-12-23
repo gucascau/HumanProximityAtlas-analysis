@@ -38,7 +38,7 @@ IN = f"{B}/Results/BaitInteractomes/integrated"
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 DATA, DL = f"{SITE}/data", f"{SITE}/downloads"
 DROP = "PXD058982"
-VERSION = "1.0 (November 2026)"   # = release HumanProximityAtlas_v1.0: robust dependence correction + >= 3-test vote
+VERSION = "1.0 (December 2026)"   # = release HumanProximityAtlas_v1.0: robust dependence correction + >= 3-test vote; rebuilt 2026-12-22 without 5 non-PL comparisons
 REL = f"{B}/Results/BaitInteractomes/release/HumanProximityAtlas_v1.0"   # built by make_release.py
 COMPARTMENTS = ["Mitochondrion", "ER / nuclear envelope", "Golgi", "Endosome / lysosome / vesicle",
                 "Plasma membrane / junction", "Cytoskeleton / centrosome", "Cytosol / RNA granules", "Nucleolus",

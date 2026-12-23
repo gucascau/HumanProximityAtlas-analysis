@@ -56,6 +56,35 @@ def legend(fig, cmap, title, x, y):
                title_fontsize=8, frameon=False)
 
 
+REF_CLUSTERS = f"{B}/reference_v1_published/bait_clusters.tsv"
+
+
+def match_clusters_to_reference(clusters):
+    """2026-12-22 rebuild: tree-cut cluster numbers are arbitrary, so renumber them to best match the published v1
+    clusters (Hungarian assignment on the number of shared baits), keeping the curated cluster names in
+    plot_fig1c_cluster_markers.py / plot_fig1c_baits_by_function.py attached to the same baits. Overlap (Jaccard) per
+    cluster is written to cluster_matching.tsv."""
+    from scipy.optimize import linear_sum_assignment
+    if not os.path.exists(REF_CLUSTERS):
+        return clusters
+    ref = pd.read_csv(REF_CLUSTERS, sep="\t").set_index("bait_gene").cluster
+    new_ids, ref_ids = sorted(clusters.unique()), sorted(ref.unique())
+    ov = np.array([[len(set(clusters.index[clusters == a]) & set(ref.index[ref == b])) for b in ref_ids]
+                   for a in new_ids])
+    r, c = linear_sum_assignment(-ov)
+    mp = {new_ids[i]: ref_ids[j] for i, j in zip(r, c)}
+    out = clusters.map(mp).rename("cluster")
+    rows = []
+    for a, b in mp.items():
+        sa, sb = set(clusters.index[clusters == a]), set(ref.index[ref == b])
+        rows.append(dict(cluster=b, n_baits=len(sa), n_baits_v1=len(sb), shared=len(sa & sb),
+                         jaccard=round(len(sa & sb) / len(sa | sb), 3)))
+    os.makedirs(OUT, exist_ok=True)
+    pd.DataFrame(rows).sort_values("cluster").to_csv(f"{OUT}/cluster_matching.tsv", sep="\t", index=False)
+    print(pd.DataFrame(rows).sort_values("cluster").to_string(index=False))
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     rep = pd.read_csv(f"{IN}/gene_level/representative_comparisons.tsv", sep="\t")
@@ -76,6 +105,7 @@ def main():
     row_link = linkage(w, "ward")
     col_link = linkage(pdist(m.values.T, "jaccard"), "average")
     clusters = pd.Series(fcluster(row_link, N_CLUSTERS, "maxclust"), index=full.index, name="cluster")
+    clusters = match_clusters_to_reference(clusters)
 
     bait_loc = ann.location_class.reindex(m.index).fillna("NA")
     bait_fun = ann.function_class.reindex(m.index).fillna("NA")

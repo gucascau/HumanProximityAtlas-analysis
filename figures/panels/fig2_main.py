@@ -62,6 +62,15 @@ def box(ax, x, y, w, h, fc="white", ec=NAVY[2], lw=0.5):
                                 clip_on=False))
 
 
+def bench_counts():
+    """Scored null splits, scored spike-ins, real comparisons and projects (ProxLabToolkit rows of the benchmark)."""
+    nul = pd.read_csv(f"{bf.BM}/benchmark_null.tsv", sep="\t")
+    sp = pd.read_csv(f"{bf.BM}/spikein_summary.tsv", sep="\t").set_index("method")
+    real = pd.read_csv(f"{bf.BM}/real.tsv", sep="\t")
+    return (nul[nul.method == "ProxLabToolkit"].null.nunique(), int(sp.loc["ProxLabToolkit", "comparisons"]),
+            len(real), real.tk_dataset.nunique())
+
+
 def schematic(ax):
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
@@ -70,11 +79,12 @@ def schematic(ax):
     ax.text(0.5, 0.9, "Same input for every method (one FragPipe matrix per comparison)\n"
             "ProxLabToolkit vs 13 published methods, each at its default threshold",
             ha="center", va="center", fontsize=6, color=INK, linespacing=1.3)
-    arms = [("Null splits", "260 splits", "controls split into\n'bait' and 'control' groups", "every call is false",
+    n_null, n_spike, n_real, n_proj = bench_counts()
+    arms = [("Null splits", f"{n_null} splits", "controls split into\n'bait' and 'control' groups", "every call is false",
              "false calls (b, c)"),
-            ("Spike-ins", "261 splits", "100 proteins raised 0.75–3\nlog2FC in pseudo-bait runs", "known truth",
+            ("Spike-ins", f"{n_spike} splits", "100 proteins raised 0.75–3\nlog2FC in pseudo-bait runs", "known truth",
              "FDR and sensitivity (d, e)"),
-            ("Real comparisons", "695 comparisons, 84 projects", "bait vs matched controls", "independent references",
+            ("Real comparisons", f"{n_real} comparisons, {n_proj} projects", "bait vs matched controls", "independent references",
              "localization, interactions,\nreproducibility (f–j)")]
     w, gap = 0.31, 0.035
     for i, (t, n, how, truth, metric) in enumerate(arms):

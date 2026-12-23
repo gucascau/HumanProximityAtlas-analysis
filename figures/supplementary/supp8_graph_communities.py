@@ -44,7 +44,7 @@ CCOL = {"Mitochondrion": "#CC79A7", "ER / nuclear envelope": "#009E73", "Plasma 
         "Nucleolus": "#56B4E9", "Golgi": "#882255", "Endosome / lysosome / vesicle": "#AA4499"}
 TIERS = ["High", "Medium", "Low"]
 SHORT = {"Membrane-associated, low specificity (channel baits)": "Membrane-assoc., low specificity",
-         "Endosome / lysosome / vesicle": "Endosome / lysosome", "Mito. membranes (outer, inner, IMS)": "Mito. membranes"}
+         "Endosome / lysosome / vesicle": "Endosome / lysosome", "Mito. outer membrane": "Mito. outer memb.", "Mito. inner membrane / IMS": "Mito. inner memb."}
 SEQ = LinearSegmentedColormap.from_list("seq", ["#ffffff"] + nm.NAVY)
 
 

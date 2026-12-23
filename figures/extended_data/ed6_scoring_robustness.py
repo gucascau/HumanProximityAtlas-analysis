@@ -80,7 +80,7 @@ def main():
 
     # a  detection breadth
     ax = fig.add_subplot(gs[0])
-    bars(ax, [distinct[m] for m in names], lambda v: f"{v / 1000:.2f}k", "Distinct proteins called\n(695 comparisons)",
+    bars(ax, [distinct[m] for m in names], lambda v: f"{v / 1000:.2f}k", "Distinct proteins called\n(690 comparisons)",
          9000, "a  Detection")
     ax = fig.add_subplot(gs[1])
     bars(ax, [spk.loc[m, "sens_5"] * 100 for m in names], lambda v: f"{v:.0f}%", "Spike-in recall (%)", 50)

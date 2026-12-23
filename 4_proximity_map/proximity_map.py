@@ -50,14 +50,19 @@ NO_PRED = "No prediction (low specificity)"
 # of prey weights. Changes: the old "DNA damage / repair chromatin" component is gone; the old plasma membrane / Golgi /
 # endolysosome component split into 5 (cell junctions) and 11 (endolysosome / Golgi); 10 is a low-specificity
 # membrane-associated component (channel and trafficking baits). Re-check these names whenever the input atlas changes.
+# 2026-12-22 rebuild without the 5 non-PL comparisons: v1 17 'Cytosol, broadly bound (ribosomal)' (top baits GSK3A,
+# TBC1D22B = removed AP-MS) is gone; v1 20 'Mito. membranes' split into 17 inner membrane / IMS and 20 outer membrane;
+# 19 (v1 'Proteasome / cytosol', cosine 0.23) is now nucleolar/chromatin preys led by PARP1/4/9 baits; 7 gained the
+# v1-19 proteasome preys (top GO CC proteasome). Names for 7, 17, 19, 20 re-curated from top preys,
+# baits and GO CC (provisional, for the author to confirm).
 CURATED = {1: "Mito. matrix / mitoribosome", 2: "ER membrane / nuclear envelope", 3: "Stress granule / P-body",
            4: "Chromatin / transcriptional co-regulators", 5: "Plasma membrane / cell junctions",
-           6: "Abundant cytosolic", 7: "Nucleoplasm (TF baits, SWI/SNF)", 8: "Nucleolus / ribosome biogenesis",
+           6: "Abundant cytosolic", 7: "Nucleoplasm / proteasome (TF baits)", 8: "Nucleolus / ribosome biogenesis",
            9: "Cytosolic ribosome / mRNA turnover", 10: "Membrane-associated, low specificity (channel baits)",
            11: "Endolysosome / Golgi / vesicles", 12: "Centrosome / cilium / cytoskeleton",
            13: "Plasma membrane / Rho GTPases", 14: "Cytosol (signalling, actin)", 15: "hnRNP / mRNA processing",
-           16: "Nucleoplasm / chromatin modifiers", 17: "Cytosol, broadly bound (ribosomal)", 18: "ER lumen",
-           19: "Proteasome / cytosol", 20: "Mito. membranes (outer, inner, IMS)"}
+           16: "Nucleoplasm / chromatin modifiers", 17: "Mito. inner membrane / IMS", 18: "ER lumen",
+           19: "Nucleoplasm / DNA damage (PARP baits)", 20: "Mito. outer membrane"}
 
 # coarse compartments, matched (case-insensitive regex) on UniProt CC / HPA / HCM text; order = priority
 COARSE = [
@@ -140,10 +145,47 @@ def go_terms(up):
     return {g: set(re.findall(r"([^;\[]+?) \[GO:\d+\]", s)) for g, s in t.items()}
 
 
+# 2026-12-22 rebuild (5 non-proximity-labelling comparisons removed): NMF component numbers are arbitrary, so every
+# K_DEFAULT fit is permuted to best match the published v1 map (Hungarian assignment on the cosine of prey weights over
+# shared preys), keeping CURATED and every per-component choice downstream attached to the same content. Match quality is
+# written by proximity_map.py main to component_matching.tsv.
+REF_W = f"{_HPA_ROOT}/reference_v1_published/nmf_prey_weights.tsv.gz"
+_REF = {}
+
+
+def _ref_weights():
+    if "W" not in _REF:
+        _REF["W"] = pd.read_csv(REF_W, sep="\t", index_col=0) if os.path.exists(REF_W) else None
+    return _REF["W"]
+
+
+def match_to_reference(W, preys):
+    """Permutation perm (new component j -> position perm[j]) and per-component cosine to the matched reference."""
+    from scipy.optimize import linear_sum_assignment
+    ref = _ref_weights()
+    k = W.shape[1]
+    if ref is None or ref.shape[1] != k:
+        return np.arange(k), np.full(k, np.nan)
+    shared = [i for i, p in enumerate(preys) if p in ref.index]
+    a = W[shared]
+    b = ref.loc[[preys[i] for i in shared]].values
+    a = a / np.maximum(np.linalg.norm(a, axis=0, keepdims=True), 1e-12)
+    b = b / np.maximum(np.linalg.norm(b, axis=0, keepdims=True), 1e-12)
+    cos = a.T @ b                                   # new x reference
+    r, c = linear_sum_assignment(-cos)
+    perm = np.empty(k, dtype=int)
+    perm[r] = c
+    return perm, cos[r, c][np.argsort(c)]
+
+
 def fit(m, k, seed=SEED):
     model = NMF(n_components=k, init="nndsvda", random_state=seed, max_iter=800, tol=1e-4, beta_loss="frobenius")
     W = model.fit_transform(m.values)
     H = model.components_
+    if k == K_DEFAULT:
+        perm, _ = match_to_reference(W, list(m.index))
+        inv = np.argsort(perm)                      # reference position q holds new component inv[q]
+        W, H = W[:, inv], H[inv]
     share = W / np.where(W.sum(axis=1, keepdims=True) > 0, W.sum(axis=1, keepdims=True), 1)
     return W, H, share, share.argmax(axis=1), share.max(axis=1)
 
@@ -246,6 +288,12 @@ def main(k):
     hcm_sets = {p: coarse_set(hcm["MMF localization"].get(p)) for p in preys}
     go = go_terms(up)
     W, H, share, assign, score = fit(m, k)
+    if k == K_DEFAULT and "sensitivity" not in OUT:
+        _, cosm = match_to_reference(W, preys)      # W already permuted: identity match, cosine per component
+        pd.DataFrame({"component": np.arange(1, k + 1), "neighbourhood": [CURATED[c] for c in range(1, k + 1)],
+                      "cosine_to_v1_component": np.round(cosm, 3)}).to_csv(f"{OUT}/component_matching.tsv",
+                                                                           sep="\t", index=False)
+        print("component match to v1 map (cosine):", np.round(cosm, 2))
     names = component_compartment(assign, up_sets, preys)
     enr = go_enrichment(assign, go, preys)
 

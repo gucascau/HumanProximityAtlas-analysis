@@ -46,9 +46,10 @@ def schematic_min(ax):
     ax.axis("off")
     ax.text(0.5, 0.95, "Same FragPipe input  ·  ProxLabToolkit and 13 published methods", ha="center", va="top",
             fontsize=6, color=nm.INK)
-    arms = [("Null splits", "260 splits", "no true calls", "b, c"),
-            ("Spike-ins", "261 splits", "100 planted proteins", "d, e"),
-            ("Real comparisons", "695 comparisons", "reference sets", "f–j")]
+    n_null, n_spike, n_real, _ = f2.bench_counts()
+    arms = [("Null splits", f"{n_null} splits", "no true calls", "b, c"),
+            ("Spike-ins", f"{n_spike} splits", "100 planted proteins", "d, e"),
+            ("Real comparisons", f"{n_real} comparisons", "reference sets", "f–j")]
     for i, (t, n, truth, pan) in enumerate(arms):
         x = 0.18 + i * 0.32
         ax.plot([x, x], [0.80, 0.72], color=nm.GREY_D, lw=0.6)

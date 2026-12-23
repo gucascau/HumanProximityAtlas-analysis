@@ -75,10 +75,10 @@ SET = [
      "4 applications", "figures/supplementary/supp11_tissue_proteome.py", "Supp. Fig. 13 (renumbered 2026-12-10)"),
     ("Supplementary_Fig12", "SuppFig_query_benchmark", "Projecting new experiments into the atlas: project hold-out benchmark",
      "4 applications", "figures/supplementary/supp12_query_benchmark.py", "new (2026-12-08)"),
-    ("Supplementary_Fig13", "SuppFig_wt1_query", "WT1 query: data quality and robustness", "4 applications",
-     "figures/supplementary/supp13_wt1_query.py", "Supp. Fig. 11 (renumbered 2026-12-10)"),
-    ("Supplementary_Fig14", "SuppFig_wt1_ranking", "WT1 query: weak-component sensitivity and atlas-assisted candidate ranking",
-     "4 applications", "figures/supplementary/supp14_wt1_ranking.py", "Supp. Fig. 12 (renumbered 2026-12-10)"),
+    ("Supplementary_Fig14", "SuppFig_wt1_query", "WT1 query: data quality and robustness", "4 applications",
+     "figures/supplementary/supp14_wt1_query.py", "Supp. Fig. 11 (renumbered 2026-12-10; 13 -> 14 on 2026-12-22)"),
+    ("Supplementary_Fig15", "SuppFig_wt1_ranking", "WT1 query: weak-component sensitivity and atlas-assisted candidate ranking",
+     "4 applications", "figures/supplementary/supp15_wt1_ranking.py", "Supp. Fig. 12 (renumbered 2026-12-10; 14 -> 15 on 2026-12-22)"),
 ]
 
 

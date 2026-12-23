@@ -58,7 +58,7 @@ NOPRED = "#d3d1c7"
 CCOL = {"Mitochondrion": "#CC79A7", "ER / nuclear envelope": "#009E73", "Plasma membrane / junction": "#D55E00",
         "Cytoskeleton / centrosome": "#DDCC77", "Cytosol / RNA granules": "#E69F00", "Nucleus": "#0072B2",
         "Nucleolus": "#56B4E9", "Golgi / endolysosome": "#882255"}
-CNAME = {"Golgi": "Golgi / endolysosome", "No prediction (low specificity)": "No prediction"}
+CNAME = {"Golgi": "Golgi / endolysosome", "Endosome / lysosome / vesicle": "Golgi / endolysosome", "No prediction (low specificity)": "No prediction"}
 REFS = [("UniProt", "agrees_uniprot", "uniprot_coarse", DARK),
         ("HPA (E/S)", "agrees_HPA_enhanced_supported", "HPA_location", MID),
         ("Human Cell Map", "agrees_HCM", "HCM_localization", LIGHT)]
@@ -307,7 +307,7 @@ def fig_enrichment():
     r = pd.read_csv(f"{DIS}/enrichment_components.tsv", sep="\t")
     comps = pd.read_csv(f"{PM}/nmf_components.tsv", sep="\t")
     n_prot = len(pd.read_csv(f"{PM}/protein_localization_predictions.tsv", sep="\t", usecols=[0]))
-    corder = ["Mitochondrion", "ER / nuclear envelope", "Golgi", "Plasma membrane / junction",
+    corder = ["Mitochondrion", "ER / nuclear envelope", "Golgi", "Endosome / lysosome / vesicle", "Plasma membrane / junction",
               "Cytoskeleton / centrosome", "Cytosol / RNA granules", "Nucleolus", "Nucleus",
               "No prediction (low specificity)"]
     comps = comps.assign(o=comps.compartment.map({c: i for i, c in enumerate(corder)})).sort_values(["o", "component"])

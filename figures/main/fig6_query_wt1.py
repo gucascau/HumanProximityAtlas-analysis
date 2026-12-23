@@ -5,8 +5,10 @@
  b  project hold-out benchmark: placement accuracy vs UniProt and HPA, all comparisons and baits absent from the
     training projects (highlighted), n evaluable, 95% bootstrap CI, chance ticks (same computation and seed as
     Supplementary Fig. query benchmark panel b; integrated/atlas_query/benchmark/per_query.tsv)
- c  WT1 vs mock volcano, WT1 (bait) in grey: top 5 calls by adjusted P (WT1 alone, black), top 5 high-confidence partners by the atlas
-    (fewest other atlas baits binding them, ties by fold change; orange, n in brackets)
+ c  WT1 vs mock volcano, WT1 (bait) in grey, with the candidate ranks of Supplementary Fig. 15c,d and Supplementary
+    Table 8 (wt1_volcano_ranked; 2026-12-22, so that panel, legend, text and table agree): black = top 5 by WT1 log2
+    fold change alone (ranking A) that leave the top 5 with the atlas; orange = top 5 by WT1 enrichment + atlas context
+    (ranking C); black ring = in both. The adjusted-P / fewest-other-baits version is kept as wt1_volcano().
  d  WT1 partner enrichment in the held-out neighbourhoods; blue = enriched (FDR < 0.05); right column = WT1 bait
     placement
  e  20 nearest atlas baits by partner overlap, transcription regulators (blue) first
@@ -36,10 +38,10 @@ PAGES = [  # (page, what it shows) - from Methods, Web portal (site/app.js pages
     ("Search", "any gene, as bait or as\nbinding protein"),
     ("Gene as bait", "comparisons, binding proteins,\nscores, published support"),
     ("Gene as binding protein", "neighbourhood, confidence,\n10 nearest neighbours, annotations"),
-    ("Proximity map", "interactive map of 7,023 proteins,\nfilter by confidence"),
+    ("Proximity map", "interactive map of {map_proteins:,} proteins,\nfilter by confidence"),
     ("Network view", "bait–protein edges collapsed\nover comparisons"),
     ("Neighbourhoods", "20 components: top proteins,\nbaits, disease enrichments"),
-    ("Studies", "85 projects: accession, PMID,\ntechnology, cell line"),
+    ("Studies", "{projects} projects: accession, PMID,\ntechnology, cell line"),
     ("Downloads", "binding pairs, comparisons,\npredictions, neighbourhoods"),
     ("ProxLabToolkit", "score a new experiment\n(installation and usage)"),
 ]
@@ -51,8 +53,11 @@ def portal(ax):
     ax.axis("off")
     ax.add_patch(FancyBboxPatch((0.0, 0.84), 1.0, 0.14, boxstyle="round,pad=0.004,rounding_size=0.02",
                                 fc="#dbe7f7", ec=nm.NAVY[3], lw=0.6))
-    ax.text(0.5, 0.91, "Human Proximity Atlas portal (data release 1.1): 696 comparisons · 516 bait genes · "
-            "137,751 bait–protein pairs · 7,023 mapped proteins", ha="center", va="center", fontsize=5.6,
+    import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), ".."))
+    from atlas_counts import atlas_counts
+    A = atlas_counts()
+    ax.text(0.5, 0.91, f"Human Proximity Atlas portal: {A['comparisons']} comparisons · {A['bait_genes']} bait genes · "
+            f"{A['pairs']:,} bait–protein pairs · {A['map_proteins']:,} mapped proteins", ha="center", va="center", fontsize=5.6,
             color=nm.NAVY[3], fontweight="bold")
     w, h, gx, gy = 0.315, 0.22, 0.0275, 0.04
     for i, (pg, txt) in enumerate(PAGES):
@@ -64,8 +69,8 @@ def portal(ax):
                                     fc="white", ec=nm.NAVY[3] if hl else "#a3a29c", lw=0.6 if hl else 0.5))
         ax.text(x + 0.012, y + h - 0.045, pg, ha="left", va="top", fontsize=5.6, fontweight="bold",
                 color=nm.NAVY[3] if hl else lp.INK)
-        ax.text(x + 0.012, y + h - 0.105, txt, ha="left", va="top", fontsize=5.0, color=lp.INK2, linespacing=1.2)
-    return pd.DataFrame(PAGES, columns=["page", "content"])
+        ax.text(x + 0.012, y + h - 0.105, txt.format(**A), ha="left", va="top", fontsize=5.0, color=lp.INK2, linespacing=1.2)
+    return pd.DataFrame([(pg, txt.format(**A)) for pg, txt in PAGES], columns=["page", "content"])
 
 
 STORY, OTHERC = "#0072B2", "#c9c7c1"
@@ -77,7 +82,7 @@ def wt1_neighbourhoods(ax):
     Fig. 11d), the enriched ones (FDR < 0.05, fold > 1) in blue; right column = share of the WT1 bait profile placed in
     each neighbourhood. Denominators (wt1_query.py): tested proteins on the held-out map, outside the low-specificity
     component (2,040 of 2,253 tested; 314 of 340 calls), printed under the axis."""
-    import supp13_wt1_query as sw
+    import supp14_wt1_query as sw
     wq = f"{lp.IN}/wt1_query"
     enr = pd.read_csv(f"{wq}/neighbourhood_enrichment.tsv", sep="\t")
     place = pd.read_csv(f"{wq}/bait_placement.tsv", sep="\t").set_index("neighbourhood").share
@@ -117,6 +122,9 @@ ATLC = "#D55E00"    # Fig. 6c: top partners by the atlas (specificity across bai
 
 def query_workflow(ax):
     """a: what the query does, and the two ways the figure evaluates it (hold-out benchmark b, WT1 example c-e)."""
+    import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), ".."))
+    from atlas_counts import atlas_counts
+    A = atlas_counts()
     from matplotlib.patches import FancyArrowPatch
     ax.set_xlim(-0.01, 1.01)
     ax.set_ylim(-0.02, 1.0)
@@ -133,7 +141,7 @@ def query_workflow(ax):
                                      shrinkA=0, shrinkB=0))
     box(0.00, 0.56, 0.27, 0.36, "New experiment\nresults table from any\npipeline, or a gene list", "#f1f0ec",
         "#a3a29c")
-    box(0.36, 0.56, 0.26, 0.36, "Atlas map\n20 neighbourhoods\n512 bait genes", nm.NAVY[3], nm.NAVY[3],
+    box(0.36, 0.56, 0.26, 0.36, f"Atlas map\n20 neighbourhoods\n{A['map_baits']} bait genes", nm.NAVY[3], nm.NAVY[3],
         col="white", bold=True)
     box(0.71, 0.56, 0.29, 0.36, "Bait placement\nEnriched neighbourhoods\nMost similar atlas baits", "white",
         nm.NAVY[3])
@@ -141,14 +149,14 @@ def query_workflow(ax):
     arr((0.622, 0.74), (0.707, 0.74))
     ax.text(0.49, 0.50, "runs in the web browser; data stay on the user's computer", ha="center", va="top",
             fontsize=4.8, color=lp.INK2, style="italic")
-    box(0.00, 0.02, 0.48, 0.30, "How accurate? Each of 85 projects held out,\nmap rebuilt without it (b)", "white",
+    box(0.00, 0.02, 0.48, 0.30, f"How accurate? Each of {A['projects']} projects held out,\nmap rebuilt without it (b)", "white",
         NEWC, col=NEWC, bold=True, fs=5.0)
     box(0.52, 0.02, 0.48, 0.30, "What does it return? WT1 miniTurbo\n(this study), map rebuilt without it (c–f)",
         "white", nm.NAVY[3], col=nm.NAVY[3], bold=True, fs=5.0)
     return pd.DataFrame({"step": ["input", "reference", "outputs", "evaluation", "example"],
                          "content": ["results table (any pipeline) or gene list", "atlas map, 20 neighbourhoods",
                                      "placement; enriched neighbourhoods; similar baits",
-                                     "85 projects held out in turn (b)", "WT1 miniTurbo, map without WT1 (c-f)"]})
+                                     f"{A['projects']} projects held out in turn (b)", "WT1 miniTurbo, map without WT1 (c-f)"]})
 
 
 def query_benchmark(ax):
@@ -205,9 +213,65 @@ def query_benchmark(ax):
 
 
 TOPN = 20
+EXCLUDE_BAITS = {"PAX3-FOXO1"}   # fusion oncoprotein bait: left out of the WT1 reference-bait comparisons (2026-12-14)
 
 
-def wt1_volcano(ax, show_bait=True):
+def wt1_volcano(ax, show_bait=True):   # not drawn since 2026-12-22 (genes differed from ST8 / Supp Fig. 15)
+    """c (restored 2026-12-14 at the user's request): atlas WT1 comparison (NegKTSwt_vs_Mock, robust-correction
+    ProxLabToolkit results), calls shaded; WT1 (bait) in grey (STATUS line); black = top 5 calls by adjusted P (WT1
+    alone; ties by fold change), orange = top 5 high-confidence partners ranked by the atlas (fewest other atlas baits
+    binding them; ties by fold change; n in brackets). wt1_volcano_ranked() = rank-based alternative."""
+    w = pd.read_csv(f"{lp.IN}/wt1_query/wt1_comparison.tsv", sep="\t")
+    y = -np.log10(w.FinaladjP_FisherCorrected.clip(lower=1e-12))
+    ax.scatter(w.max_logFC[~w.called], y[~w.called], s=2, color="#e4e2dc", lw=0, rasterized=True)
+    ax.scatter(w.max_logFC[w.called], y[w.called], s=3, color=ALLC, lw=0, rasterized=True)
+    top = w[w.called].sort_values(["FinaladjP_FisherCorrected", "max_logFC"], ascending=[True, False]).head(5)
+    ax.scatter(top.max_logFC, y[top.index], s=12, color=lp.INK, edgecolor="white", lw=0.5, zorder=5)
+    POS = {"SMARCD2": (-2.0, 3.95), "ARID1B": (1.0, 4.25), "RBM14": (4.6, 4.45), "ZNF609": (7.3, 4.15),
+           "EEA1": (10.2, 4.45)}                        # label positions (data units), leader lines to the points
+    if show_bait:
+        import re
+        st = open(f"{lp.B}/../WT1Proximity/ProxLabToolkit/partial_mnar/NegKTSwt_vs_Mock/STATUS").readline()
+        blfc, bp = map(float, re.search(r"WT1 max_logFC ([\d.]+), adjP ([\d.e-]+)", st).groups())
+        ax.scatter([blfc], [-np.log10(bp)], s=22, color=nm.GREY_D, edgecolor="white", lw=0.5, zorder=6)
+        ax.annotate("WT1", (blfc, -np.log10(bp)), (-5, 0), textcoords="offset points", ha="right",
+                    va="center", fontsize=FS_VAL, color=nm.GREY_F, fontweight="bold")
+        POS = {**POS, "EEA1": (11.7, 3.08)}
+        ax.set_xlim(right=12.6)
+    for r in top.itertuples():
+        tx, ty = POS.get(r.prey, (r.max_logFC, y[r.Index] + 0.3))
+        ax.annotate(r.prey, (r.max_logFC, y[r.Index]), (tx, ty), ha="center", va="bottom", fontsize=FS_VAL,
+                    color=lp.INK, fontweight="bold",
+                    arrowprops=dict(arrowstyle="-", color=lp.INK2, lw=0.4, shrinkA=0, shrinkB=2))
+    nodes = pd.read_csv(f"{lp.IN}/wt1_query/network_nodes.tsv", sep="\t")   # high-confidence partners (Fused >= 0.95)
+    atl = nodes.sort_values(["n_other_baits", "max_logFC"], ascending=[True, False]).head(5)   # most WT1-specific
+    ai = w.index[w.prey.isin(atl.prey)]
+    ax.scatter(w.max_logFC[ai], y[ai], s=12, color=ATLC, edgecolor="white", lw=0.5, zorder=5)
+    for k, r in enumerate(w.loc[ai].assign(yy=y[ai]).sort_values("yy", ascending=False).itertuples()):
+        nb = int(atl.set_index("prey").n_other_baits[r.prey])
+        ax.annotate(f"{r.prey} ({nb})", (r.max_logFC, r.yy), (12.4, 2.8 - 0.3 * k), ha="right", va="center",
+                    fontsize=FS_VAL, color=ATLC, fontweight="bold",
+                    arrowprops=dict(arrowstyle="-", color=ATLC, lw=0.4, shrinkA=0, shrinkB=2))
+    hd = [Line2D([], [], marker="o", ls="", color=lp.INK, ms=3, label="top 5, WT1 alone"),
+          Line2D([], [], marker="o", ls="", color=ATLC, ms=3, label="top 5, with atlas\n(n other baits)")]
+    if show_bait:
+        hd.append(Line2D([], [], marker="o", ls="", color=nm.GREY_D, ms=3, label="WT1 (bait)"))
+    ax.legend(handles=hd, loc="upper left", bbox_to_anchor=(0.0, 0.74), fontsize=FS_VAL - 0.4, frameon=False,
+              handletextpad=0.1, borderaxespad=0.2, labelspacing=0.3)
+    ax.set_ylim(-0.15, 4.75)
+    ax.set_yticks([0, 1, 2, 3])
+    ax.axhline(-np.log10(0.05), color=nm.GREY_D, lw=0.5, ls="--")
+    ax.axvline(0.25, color=nm.GREY_D, lw=0.5, ls="--")
+    ax.set_xlabel("log2 fold change, WT1 vs mock")
+    ax.set_ylabel("−log10 adjusted P")
+    ax.text(0.0, 1.02, f"{int(w.called.sum())} calls of {len(w):,} proteins", transform=ax.transAxes, ha="left",
+            va="bottom", fontsize=FS_HEAD, color=lp.INK, fontweight="bold")
+    nm.clean(ax)
+    return w.assign(top5_by_adjP=w.prey.isin(top.prey), top5_by_atlas=w.prey.isin(atl.prey),
+                    n_other_baits=w.prey.map(nodes.set_index("prey").n_other_baits))
+
+
+def wt1_volcano_ranked(ax, show_bait=True):   # drawn as panel c since 2026-12-22
     """c: atlas WT1 comparison (NegKTSwt_vs_Mock, robust-correction ProxLabToolkit results), WT1 calls (adj. P <= 0.05,
     logFC > 0.25) shaded; WT1 (bait) in grey (STATUS line). Candidate ranks as Supplementary Fig. 12c,d
     (wt1_atlas_ranking.py, ranks among the 323 atlas-mappable calls): black = top 5 by WT1 enrichment alone
@@ -274,7 +338,8 @@ def wt1_volcano(ax, show_bait=True):
 def wt1_nearest_tf(ax):
     """c: atlas baits whose partners overlap most with WT1's; TF share of the top 10 vs all baits."""
     near = pd.read_csv(f"{lp.IN}/wt1_query/nearest_baits.tsv", sep="\t")
-    near["tf"] = near.function_class.fillna("").str.contains("Transcription") | near.bait.str.contains("FOXO1")
+    near = near[~near.bait.isin(EXCLUDE_BAITS)].reset_index(drop=True)
+    near["tf"] = near.function_class.fillna("").str.contains("Transcription")
     nn = near.head(TOPN).sort_values(["tf", "overlap"], ascending=[False, False]).iloc[::-1]   # TFs on top
     y = np.arange(len(nn))
     ax.barh(y, nn.overlap, 0.62, color=[STORY if t else OTHERC for t in nn.tf], lw=0)
@@ -301,7 +366,7 @@ FUNC = {"Transcription regulator": "#1f3a5f", "Chromatin regulator": "#8e6bbf", 
         "RNA processing": "#35978f", "Receptor/signaling": "#a6761d", "Membrane trafficking": "#e7a9c8",
         "Other/unclassified": "#bdbcb6"}
 COMP = {"Nucleus": "#0072B2", "Cytosol / RNA granules": "#E69F00", "Cytoskeleton / centrosome": "#DDCC77",
-        "Golgi": "#882255", "ER / nuclear envelope": "#009E73", "Mitochondrion": "#CC79A7",
+        "Golgi": "#882255", "Endosome / lysosome / vesicle": "#882255", "ER / nuclear envelope": "#009E73", "Mitochondrion": "#CC79A7",
         "Plasma membrane / junction": "#D55E00", "Nucleolus": "#56B4E9"}
 
 
@@ -408,7 +473,7 @@ def main():
         fig.add_artist(Line2D([x0, x1], [yh, yh], transform=fig.transFigure, color=col, lw=0.8))
         fig.text((x0 + x1) / 2, yh + 0.004, txt, ha="center", va="bottom", fontsize=5.6, fontweight="bold", color=col)
     src = {"a_query_workflow": query_workflow(ax_a), "b_holdout_placement": query_benchmark(ax_b),
-           "c_wt1_volcano": wt1_volcano(ax_c), "d_wt1_neighbourhoods": wt1_neighbourhoods(ax_d),
+           "c_wt1_volcano": wt1_volcano_ranked(ax_c), "d_wt1_neighbourhoods": wt1_neighbourhoods(ax_d),
            "e_wt1_nearest_baits": wt1_nearest_tf(ax_e), "f_wt1_network": wt1_network(ax_f)}
     for ax, ch, dx, dy in ((ax_a, "a", -0.02, 0.03), (ax_b, "b", -0.19, 0.05), (ax_c, "c", -0.05, 0.025),
                            (ax_d, "d", -0.17, 0.025), (ax_e, "e", -0.09, 0.025), (ax_f, "f", -0.01, 0.0)):

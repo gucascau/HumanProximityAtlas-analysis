@@ -38,11 +38,11 @@ ATL = f"{B}/Results/BaitInteractomes/integrated/proximity_map/protein_localizati
 FIG = f"{B}/Results/BaitInteractomes/figures"
 INK, INK2, MUTED = nm.INK, nm.INK2, nm.GREY_D
 NAVY = nm.NAVY[3]
-COMP_ORDER = ["Nucleus", "Nucleolus", "ER / nuclear envelope", "Golgi", "Plasma membrane / junction", "Mitochondrion",
+COMP_ORDER = ["Nucleus", "Nucleolus", "ER / nuclear envelope", "Golgi", "Endosome / lysosome / vesicle", "Plasma membrane / junction", "Mitochondrion",
               "Cytoskeleton / centrosome", "Cytosol / RNA granules"]
 CCOL = {"Mitochondrion": "#CC79A7", "ER / nuclear envelope": "#009E73", "Plasma membrane / junction": "#D55E00",
         "Cytoskeleton / centrosome": "#DDCC77", "Cytosol / RNA granules": "#E69F00", "Nucleus": "#0072B2",
-        "Nucleolus": "#56B4E9", "Golgi": "#882255"}
+        "Nucleolus": "#56B4E9", "Golgi": "#882255", "Endosome / lysosome / vesicle": "#AA4499"}
 SETS = [("healthy adult", "Healthy adult"), ("fetal", "Fetal"), ("tumour", "Tumour"),
         ("paired non-tumour", "Paired non-tumour")]
 TISSUE_NAME = {"Nose-olfactory eplithelium": "olfactory epithelium", "bone union": "bone callus"}

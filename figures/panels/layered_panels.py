@@ -309,12 +309,13 @@ def wt1_enrichment(ax):
     kt, kc, fk, fo = re.search(r"'known_tested': (\d+), 'known_called': (\d+), 'frac_called_known': ([\d.]+), "
                                r"'frac_called_other': ([\d.]+)", wsum).groups()
     e = pd.concat([enr.head(6), enr.tail(3)]).drop_duplicates("neighbourhood")
+    e = e.assign(fold=e.fold.clip(lower=1 / 16))      # 0 called: drawn at the floor, labelled 0x
     y = np.arange(len(e))[::-1]
     ax.barh(y, np.log2(e.fold), 0.62, color=[NB.get(n, f7.OTHER) for n in e.neighbourhood], lw=0)
     for yi, r in zip(y, e.itertuples()):
         star = "***" if r.FDR < 0.001 else "**" if r.FDR < 0.01 else "*" if r.FDR < 0.05 else ""
         xx = np.log2(r.fold)
-        ax.text(xx + (0.1 if xx >= 0 else -0.1), yi, f"{r.fold:.1f}× {star}", va="center",
+        ax.text(xx + (0.1 if xx >= 0 else -0.1), yi, f"{0 if r.fold <= 1 / 16 else r.fold:.1f}× {star}", va="center",
                 ha="left" if xx >= 0 else "right", fontsize=5.0, color=INK2)
     ax.axvline(0, color=GREY_D, lw=0.5)
     ax.set_yticks(y)
@@ -457,11 +458,13 @@ def holdout_timeline(ax):
     m = re.search(r"training map from (\d+) comparisons; test (\d+) comparisons.*\((\d+) baits never",
                   open(f"{TH}/summary.txt").readline())
     ntr, nte, nnew = (int(v) for v in m.groups())
+    _d = pd.read_csv(f"{TH}/project_dates.tsv", sep="\t")       # last announcement year among test projects
+    y_end = int(pd.to_datetime(_d.announce_date, errors="coerce").dt.year.max())
     ax.axis("off")
     ax.set_xlim(-0.01, 1.01)
     ax.set_ylim(0, 1)
     f6.box(ax, 0.005, 0.12, 0.36, 0.62, f"Map built from earlier studies\n{ntr} comparisons (before 2023)", nm.NAVY[0], DARK)
-    f6.box(ax, 0.505, 0.12, 0.49, 0.62, f"Tested on later studies\n{nte} comparisons (2023–2025), {nnew} new baits",
+    f6.box(ax, 0.505, 0.12, 0.49, 0.62, f"Tested on later studies\n{nte} comparisons (2023–{y_end}), {nnew} new baits",
            "#fbe3d6", ORANGE)
     f6.arrow(ax, (0.37, 0.43), (0.5, 0.43))
     ax.text(0.435, 0.36, "predict", ha="center", va="top", fontsize=5.2, color=INK2)

@@ -163,7 +163,7 @@ def st1():
             "mean_loc_true_5.0": "Mean localization-consistent calls at 5 false calls",
             "mean_phys_true_5.0": "Mean physical-interaction calls at 5 false calls",
             "precision_loc_5.0": "Localization precision at 5 false calls"}
-    sheets = [("real_comparisons", bs, bs_d, "accuracy on 695 real comparisons at default thresholds"),
+    sheets = [("real_comparisons", bs, bs_d, f"accuracy on {int(bs.comparisons.max())} real comparisons at default thresholds"),
               ("null_calls", nul, nul_d, "calls per method on every control-versus-control null split"),
               ("spikein", sp, sp_d, "semi-synthetic spike-in comparisons (known truth)"),
               ("spikein_by_stratum", fc, fc_d, "spike-in sensitivity by planted fold change and abundance"),
@@ -327,6 +327,9 @@ def st6():
 
 
 # ---------------------------------------------------------------------------------------------------------------- ST8
+WT1_EXCLUDE = {"PAX3-FOXO1"}   # fusion-oncoprotein bait left out of the WT1 reference-bait comparisons (2026-12-14)
+
+
 def st8():
     w = pd.read_csv(f"{WQ}/wt1_comparison.tsv", sep="\t")
     w_d = {"comparison_id": "Atlas comparison (WT1 -KTS induced versus mock)", "bait_gene": "Bait gene",
@@ -338,22 +341,27 @@ def st8():
     en = pd.read_csv(f"{WQ}/neighbourhood_enrichment.tsv", sep="\t")
     en_d = {"neighbourhood": "Neighborhood of the held-out map (map rebuilt without WT1)", "compartment": "Compartment",
             "called": "WT1 calls in the neighborhood", "tested": "WT1-tested proteins in the neighborhood",
-            "frac_called": "Share of the 314 WT1 calls that have a held-out neighborhood (of 340 calls)",
-            "frac_tested": "Share of the 2,040 tested proteins that have a held-out neighborhood (of 2,253 tested): on the "
-                           "held-out map and outside its low-specificity component",
+            "frac_called": f"Share of the {int(en.called.sum())} WT1 calls that have a held-out neighborhood (of 340 calls)",
+            "frac_tested": f"Share of the {int(en.tested.sum()):,} tested proteins that have a held-out neighborhood (of 2,253 tested): on the "
+                           "held-out map and outside any low-specificity component",
             "odds_ratio": "Fisher's exact odds ratio", "P": "Fisher's exact P", "FDR": "Benjamini-Hochberg FDR",
-            "fold": "frac_called / frac_tested (Fig. 6b)"}
+            "fold": "frac_called / frac_tested (Fig. 6d)"}
     pl = pd.read_csv(f"{WQ}/bait_placement.tsv", sep="\t")
     pl_d = {"neighbourhood": "Neighborhood", "share": "Share of the WT1 bait's non-negative least-squares weights"}
     nb = pd.read_csv(f"{WQ}/nearest_baits.tsv", sep="\t")
+    nb = nb[~nb.bait.isin(WT1_EXCLUDE)].sort_values("overlap", ascending=False).reset_index(drop=True)
     nb_d = {"bait": "Atlas bait gene", "shared": "Partners shared with WT1", "n_partners": "Partners of the bait",
-            "overlap": "Otsuka-Ochiai overlap of partner lists (Fig. 6c)", "function_class": "Bait function class"}
+            "overlap": "Otsuka-Ochiai overlap of partner lists (Fig. 6e)", "function_class": "Bait function class"}
     cos = pd.read_csv(f"{WQ}/ranking/P2_bait_cosine_full_vs_masked.tsv", sep="\t")
+    cos = cos[~cos.bait_gene.isin(WT1_EXCLUDE)].copy()        # re-ranked without the excluded bait, as Supp. Fig. 15b
+    cos["rank_full"], cos["rank_masked"] = (cos.cosine_full.rank(ascending=False),
+                                            cos.cosine_masked.rank(ascending=False))
+    cos = cos.sort_values("rank_full").reset_index(drop=True)
     cos_d = {"bait_gene": "Atlas bait gene", "cosine_full": "Cosine between WT1 and bait neighborhood weights "
-             "(Supplementary Fig. 11d)", "cosine_masked": "Same, weak component masked", "rank_full": "Rank (1 = closest)",
+             "(Supplementary Fig. 14d)", "cosine_masked": "Same, weak component masked", "rank_full": "Rank (1 = closest)",
              "rank_masked": "Rank with the weak component masked"}
     nn = pd.read_csv(f"{WQ}/network_nodes.tsv", sep="\t")
-    nn_d = dict(w_d, n_other_baits="Other atlas bait genes calling the protein (Fig. 6d)",
+    nn_d = dict(w_d, n_other_baits="Other atlas bait genes calling the protein (Fig. 6f)",
                 neighbourhood="Held-out neighborhood", compartment="Compartment")
     ne = pd.read_csv(f"{WQ}/network_edges.tsv", sep="\t")
     ne_d = {"a": "Partner", "b": "Partner", "cobinding": "Cosine of the two proteins' atlas binding profiles (edge if "
@@ -367,10 +375,10 @@ def st8():
             "atlas_mappable": "Protein is on the held-out map", "heldout_neighbourhood": "Held-out neighborhood",
             "heldout_neighbourhood_masked": "Neighborhood with the weak component masked",
             "rank_WT1_only_all340": "Rank by log2 fold change among all 340 calls (unmapped proteins keep this rank)",
-            "rank_A": "Ranking A, WT1 enrichment (log2 fold change), among mappable calls",
+            "rank_A": "Ranking A, WT1 enrichment (log2 fold change), among mappable calls (Fig. 6c)",
             "rank_B": "Ranking B, rarity across other baits (ascending frac_other)",
             "rank_C": "Ranking C, WT1 enrichment + atlas context (mean of the percentile ranks of log2 fold change and "
-                      "atlas_score)",
+                      "atlas_score; Fig. 6c)",
             "atlas_score": "Dot product of the protein's normalized held-out NMF weights with the WT1 neighborhood "
                            "profile (positive log2 enrichment of mean weight among calls over tested proteins, pseudocount "
                            "0.01), built leaving the protein out",
@@ -406,24 +414,26 @@ def st8():
                 else "") + c.replace("_full", "").replace("_masked", "") for c in em.columns}
     em_d["neighbourhood"] = "Neighborhood"
     write("ST8_WT1_query", "WT1 proximity labeling queried against the atlas",
-          ["WT1 (-KTS) miniTurbo proximity labeling in HEK293 cells, induced versus mock, scored with ProxLabToolkit and "
+          ["WT1 (-KTS) miniTurbo proximity labeling in conditionally immortalized human podocytes, induced versus mock, scored with ProxLabToolkit and "
            "queried against a proximity map rebuilt without the WT1 comparison (held-out map). " + RULE,
            "Rankings were prespecified: A, WT1 enrichment; B, rarity across other baits; C, WT1 enrichment plus atlas "
            "context. Primary comparison on the 323 atlas-mappable calls; sensitivity analyses with the weakest held-out "
-           "component masked (published 'Proteasome / cytosol', matched r = 0.07), on the 60 high-confidence calls and "
-           "with fused score."],
+           f"component masked (published '{mp.iloc[0].published_name}', matched r = {mp.iloc[0].r:.2f}), on the "
+           f"{len(nn)} high-confidence calls and with fused score.",
+           "The fusion-oncoprotein bait PAX3-FOXO1 is left out of the reference-bait comparisons "
+           "(nearest_baits_overlap, nearest_baits_cosine), as in Fig. 6e and Supplementary Figs 14d and 15b."],
           [("tested_proteins", w, w_d, "all 2,253 proteins tested in the WT1 comparison"),
-           ("neighborhood_enrichment", en, en_d, "WT1 calls by held-out neighborhood (Fig. 6b)"),
-           ("bait_placement", pl, pl_d, "WT1 bait weights over neighborhoods"),
-           ("nearest_baits_overlap", nb, nb_d, "atlas baits by partner overlap with WT1 (Fig. 6c)"),
-           ("nearest_baits_cosine", cos, cos_d, "atlas baits by neighborhood-weight similarity"),
-           ("partner_network_nodes", nn, nn_d, "the 60 high-confidence partners (Fig. 6d,e)"),
-           ("partner_network_edges", ne, ne_d, "co-binding and STRING edges (Fig. 6e)"),
-           ("ranking_all_calls", rk, rk_d, "all 340 calls with the three rankings and sensitivity ranks"),
+           ("neighborhood_enrichment", en, en_d, "WT1 calls by held-out neighborhood (Fig. 6d)"),
+           ("bait_placement", pl, pl_d, "WT1 bait weights over neighborhoods (Fig. 6d, right column)"),
+           ("nearest_baits_overlap", nb, nb_d, "atlas baits by partner overlap with WT1 (Fig. 6e; Supplementary Fig. 14d)"),
+           ("nearest_baits_cosine", cos, cos_d, "atlas baits by neighborhood-weight similarity (Supplementary Figs 14d and 15b)"),
+           ("partner_network_nodes", nn, nn_d, "the 60 high-confidence partners (Fig. 6f; Supplementary Fig. 14e)"),
+           ("partner_network_edges", ne, ne_d, "co-binding and STRING edges (Fig. 6f)"),
+           ("ranking_all_calls", rk, rk_d, "all 340 calls with the three rankings and sensitivity ranks (Fig. 6c; Supplementary Fig. 15c,d)"),
            ("ranking_shortlist_changes", sc, sc_d, "entries into the atlas-assisted top 20"),
            ("ranking_wt1_profiles", pf, pf_d, "WT1 neighborhood profiles used for the atlas score"),
            ("heldout_matched_pairs", mp, mp_d, "the 20 matched component pairs, best alternatives, resampling"),
-           ("enrichment_kept_vs_masked", em, em_d, "Fig. 6b enrichment with the weak component kept or masked")])
+           ("enrichment_kept_vs_masked", em, em_d, "Fig. 6d enrichment with the weak component kept or masked (Supplementary Fig. 15a)")])
 
 
 # ---------------------------------------------------------------------------------------------------------------- ST9

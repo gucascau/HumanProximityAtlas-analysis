@@ -47,11 +47,11 @@ DARK, MID, LIGHT = nm.NAVY[3], nm.NAVY[2], nm.NAVY[1]
 MM = nm.MM
 CCOL = {"Mitochondrion": "#CC79A7", "ER / nuclear envelope": "#009E73", "Plasma membrane / junction": "#D55E00",
         "Cytoskeleton / centrosome": "#DDCC77", "Cytosol / RNA granules": "#E69F00", "Nucleus": "#0072B2",
-        "Nucleolus": "#56B4E9", "Golgi": "#882255"}
+        "Nucleolus": "#56B4E9", "Golgi": "#882255", "Endosome / lysosome / vesicle": "#882255"}
 SHORT = {"Mitochondrion": "Mitochondrion", "ER / nuclear envelope": "ER / nuclear env.",
          "Plasma membrane / junction": "Plasma membrane", "Cytoskeleton / centrosome": "Cytoskeleton / centrosome",
          "Cytosol / RNA granules": "Cytosol", "Nucleus": "Nucleus", "Nucleolus": "Nucleolus",
-         "Golgi": "Golgi / vesicles"}
+         "Golgi": "Golgi / vesicles", "Endosome / lysosome / vesicle": "Golgi / vesicles"}
 # OpenCell simplified grade-3 label -> atlas compartment colour
 OCMAP = {"nucleus": "Nucleus", "nucleolus": "Nucleolus", "cytoplasm": "Cytosol / RNA granules",
          "vesicles": "Golgi", "Golgi": "Golgi", "plasma_membrane": "Plasma membrane / junction",

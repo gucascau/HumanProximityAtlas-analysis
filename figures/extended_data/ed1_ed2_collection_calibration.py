@@ -14,7 +14,7 @@ ED_calibration (Extended Data Fig. 2) - calibration in detail
  e  pooled spike-in false-discovery rate, all comparisons vs comparisons with exchangeable controls (source null split
     with <= 5 ProxLabToolkit calls).
  f  missing-value rule: the detection-limit-aware rule (partial_mnar, default) vs kNN-only and MinProb-only
-    imputation, all under the final toolkit statistics on the same 260 spike-in and 260 null splits
+    imputation, all under the final toolkit statistics on the same 261 spike-in and 260 null splits
     (Results/Benchmark/rerun_final_rules, from rerun_impute_final.R + rerun_eval_final_rules.py). Five measures, each
     rule's value with a bootstrap 95% CI (rule_compare_final); paired differences vs the default in the source data.
 Methods shown are those of Fig. 2 (component scores of the toolkit hidden).

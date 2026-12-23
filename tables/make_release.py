@@ -13,7 +13,8 @@ plus Supplementary_Tables/ (the manuscript's Supplementary Tables 1-8, from make
 MANIFEST.tsv (rows, columns, MD5, source, generating script), README.md and LICENSE.txt.
 
 Call rule (ProxLabToolkit default, robust dependence correction): adjusted P <= 0.05, log2FC > 0.25 and >= 3 of the
-intensity tests significant; the bait protein itself is not counted as a call. Atlas built 2026-11-13.
+intensity tests significant; the bait protein itself is not counted as a call. Atlas built 2026-11-13;
+rebuilt 2026-12-22 without five comparisons that are not proximity labelling (3_atlas/assembly/apply_comparison_curation.py).
 Inputs: Results/BaitInteractomes/integrated/ (analysis workspace), Results/Benchmark/all_comparisons.tsv
 Output: Results/BaitInteractomes/release/HumanProximityAtlas_v1.0/
 Usage: python3 make_release.py
@@ -36,7 +37,7 @@ S = f"{_CODE}"
 VERSION = "1.0"
 OUT = f"{B}/Results/BaitInteractomes/release/HumanProximityAtlas_v{VERSION}"
 RULE = "adjusted P <= 0.05, log2 fold change > 0.25 and >= 3 intensity tests significant (ProxLabToolkit default)"
-N_CALLS_EXPECTED = 159028
+N_CALLS_EXPECTED = 157149   # 2026-12-22 rebuild without the 5 non-proximity-labelling comparisons (was 159,028)
 
 DICT = []           # (file, column, description)
 MANIFEST = []       # (file, layer, rows, columns, source, script)
@@ -132,7 +133,7 @@ def main():
         "collection": ("collection", "Source collection"),
         "bait_gene": ("bait_gene", "Bait gene"),
         "qc_reason": (lambda d: d.qc_toolkit.map(reason).fillna(d.qc_toolkit), "Reason for exclusion (toolkit QC)"),
-        "raw_intensity_qc": ("qc_raw", "Result of the method-independent raw-intensity QC (Extended Data Fig. 8)"),
+        "raw_intensity_qc": ("qc_raw", "Result of the method-independent raw-intensity QC"),
         "n_bait_samples": ("n_bait_reps", "Bait replicates"),
         "n_control_samples": ("n_ctrl_reps", "Control replicates"),
     }, "Results/Benchmark/all_comparisons.tsv", "qc_independent.py")
@@ -288,7 +289,7 @@ def main():
     names = _cluster_names()
     write(cl, "3_organisation/bait_clusters.tsv", 3, {
         "bait_gene": ("bait_gene", "Bait gene"),
-        "cluster": ("cluster", "Bait cluster (Fig. 4d)"),
+        "cluster": ("cluster", "Bait cluster (by labelling profile)"),
         "cluster_name": (lambda d: d.cluster.map(names), "Curated cluster name"),
         "bait_function_class": ("function_class", "Functional class of the bait"),
         "bait_location_class": ("location_class", "Location class of the bait (UniProt)"),
@@ -401,10 +402,10 @@ def main():
                                   ("marker", "Suggested co-staining marker"), ("priority_score", "Ranking score")]},
           "integrated/validation_candidates/validation_candidates.tsv", "select_validation_candidates.py")
     wq = f"{IN}/wt1_query"
-    for f, desc in [("neighbourhood_enrichment.tsv", "WT1 partners by held-out neighbourhood (Fig. 7b)"),
-                    ("bait_placement.tsv", "WT1 bait placed on the held-out map (Fig. 7c)"),
-                    ("nearest_baits.tsv", "Atlas baits closest to WT1 (Fig. 7d)"),
-                    ("network_nodes.tsv", "High-confidence WT1 partners (Fig. 7e)")]:
+    for f, desc in [("neighbourhood_enrichment.tsv", "WT1 partners by held-out neighbourhood"),
+                    ("bait_placement.tsv", "WT1 bait placed on the held-out map"),
+                    ("nearest_baits.tsv", "Atlas baits closest to WT1"),
+                    ("network_nodes.tsv", "High-confidence WT1 partners")]:
         d = pd.read_csv(f"{wq}/{f}", sep="\t")
         write(d, f"4_applications/wt1_query_example/{f}", 4, {c: (c, desc if i == 0 else "") for i, c in
                                                                 enumerate(d.columns)},

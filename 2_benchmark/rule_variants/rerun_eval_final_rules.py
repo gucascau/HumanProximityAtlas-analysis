@@ -69,8 +69,7 @@ def main():
 
     rows = []
     for row in sp.itertuples():
-        if row.source_null not in ok_null:
-            continue
+        # every spike-in split is used, also when its source null split failed (SPIKE242; as in the published benchmark)
         got = {rule: table(row, rule) for rule in TREE}
         if any(g[0] is None for g in got.values()):
             continue

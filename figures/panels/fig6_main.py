@@ -47,10 +47,10 @@ DARK, MID, LIGHT, PALE = nm.NAVY[3], nm.NAVY[2], nm.NAVY[1], nm.NAVY[0]
 ORANGE = "#D55E00"                                  # does not replicate / test set
 CC = {"Mitochondrion": "#CC79A7", "ER / nuclear envelope": "#009E73", "Plasma membrane / junction": "#D55E00",
       "Cytoskeleton / centrosome": "#DDCC77", "Cytosol / RNA granules": "#E69F00", "Nucleus": "#0072B2",
-      "Nucleolus": "#56B4E9", "Golgi": "#882255"}
+      "Nucleolus": "#56B4E9", "Golgi": "#882255", "Endosome / lysosome / vesicle": "#882255"}
 SHORT = {"Mitochondrion": "Mitochondrion", "ER / nuclear envelope": "ER / NE", "Plasma membrane / junction": "PM / junction",
          "Cytoskeleton / centrosome": "Cytoskeleton", "Cytosol / RNA granules": "Cytosol / RNP", "Nucleus": "Nucleus",
-         "Nucleolus": "Nucleolus", "Golgi": "Golgi / endolysosome"}
+         "Nucleolus": "Nucleolus", "Golgi": "Golgi / endolysosome", "Endosome / lysosome / vesicle": "Golgi / endolysosome"}
 
 
 def box(ax, x, y, w, h, text, fc, ec, tc=INK, fs=5.5):
@@ -70,7 +70,7 @@ def panel_a(ax, n_train_cmp, n_test_cmp, n_train_proj, n_test_proj, n_new):
     ax.plot([0.40, 0.40], [0.08, 0.95], color=INK2, lw=0.5, ls="--")
     ax.text(0.40, 0.965, "1 January 2023", ha="center", fontsize=5.5, color=INK)
     ax.text(0.20, 0.925, "2015–2022", ha="center", fontsize=5.2, color=INK2)
-    ax.text(0.70, 0.925, "2023–2025", ha="center", fontsize=5.2, color=INK2)
+    ax.text(0.70, 0.925, "2023–2026", ha="center", fontsize=5.2, color=INK2)
     box(ax, 0.02, 0.55, 0.34, 0.27, f"Training atlas\n{n_train_cmp} comparisons\n{n_train_proj} public projects", PALE, DARK)
     box(ax, 0.02, 0.13, 0.34, 0.27, "Proximity map rebuilt\n(NMF, k = 20)\ncompartment per protein", DARK, DARK,
         tc="white")

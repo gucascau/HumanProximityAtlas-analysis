@@ -1,0 +1,504 @@
+bait_gene	cluster	function_class	location_class
+ABHD18	12	Other/unclassified	Mitochondrion
+ACAD9	1	Metabolic enzyme	Mitochondrion
+ACBD5	12	Membrane trafficking	Peroxisome
+ACTR1A	12	Cytoskeleton/motor	Cytoskeleton
+ACTR3	7	Cytoskeleton/motor	Cytoskeleton
+AGO2	5	Transcription regulator	Nucleus
+AGPS	7	Metabolic enzyme	Peroxisome
+AIFM1	14	Transcription regulator	Mitochondrion
+AKAP1	7	RNA processing	Mitochondrion
+ALG13	10	Ubiquitin system	Endoplasmic reticulum
+ANAPC2	7	Ubiquitin system	Other/unclassified
+ANK3	7	Cytoskeleton/motor	Golgi
+ANKFY1	7	Transcription regulator	Endosome/lysosome
+ANKRD17	5	RNA processing	Nucleus
+AP2B1	7	Membrane trafficking	Plasma membrane/junction
+APEX1	6	Transcription regulator	Mitochondrion
+APOL2	2	Transporter/channel	Cytoplasm
+APOO	14	Transporter/channel	Mitochondrion
+ASF1A	9	Chromatin regulator	Nucleus
+ASH2L	12	Chromatin regulator	Nucleus
+ATG12	12	Ubiquitin system	Cytoplasm
+ATP2A1	2	Transporter/channel	Endoplasmic reticulum
+ATRX	12	Chromatin regulator	Nucleus
+ATXN2	5	RNA processing	Cytoplasm
+BLM	12	DNA replication/repair	Nucleus
+BMP2K	7	Kinase	Nucleus
+C1QBP	1	Transcription regulator	Mitochondrion
+CALR3	11	Chaperone/protease	Endoplasmic reticulum
+CALU	11	Secreted/extracellular	Endoplasmic reticulum
+CAMSAP2	7	Cytoskeleton/motor	Golgi
+CAPRIN1	5	RNA processing	Cytoplasm
+CAV1	3	GTPase/regulator	Golgi
+CBX3	6	Chromatin regulator	Nucleus
+CCDC14	12	Cytoskeleton/motor	Cytoskeleton
+CCDC6	12	Cytoskeleton/motor	Cytoskeleton
+CCDC71	12	Other/unclassified	Other/unclassified
+CCDC90B	1	Other/unclassified	Mitochondrion
+CCP110	12	Cytoskeleton/motor	Cytoskeleton
+CDC14A	12	Phosphatase	Cytoskeleton
+CDC14B	6	Phosphatase	Nucleus
+CDC42	2	GTPase/regulator	Plasma membrane/junction
+CDKN1A	12	Transcription regulator	Nucleus
+CELF1	10	Transcription regulator	Nucleus
+CENPC	9	Transcription regulator	Nucleus
+CEP85	5	Cytoskeleton/motor	Cytoskeleton
+CFTR	2	Transporter/channel	Endoplasmic reticulum
+CHCHD1	6	Translation	Mitochondrion
+CHMP7	2	Membrane trafficking	Nucleus
+CKAP4	2	Cytoskeleton/motor	Endoplasmic reticulum
+CLIP1	7	Transcription regulator	Cytoskeleton
+CLPB	14	Metabolic enzyme	Mitochondrion
+CLTA	7	Cell cycle/division	Cytoskeleton
+CLTB	7	Membrane trafficking	Other/unclassified
+CNOT1	5	Transcription regulator	Nucleus
+CNOT2	5	Transcription regulator	Nucleus
+CNOT6L	5	Transcription regulator	Nucleus
+CNOT7	5	Transcription regulator	Nucleus
+CNOT9	5	Transcription regulator	Nucleus
+COIL	6	RNA processing	Nucleus
+COX15	1	Metabolic enzyme	Mitochondrion
+COX4I1	14	Metabolic enzyme	Mitochondrion
+CPEB4	5	RNA processing	Endoplasmic reticulum
+CPSF1	13	RNA processing	Nucleus
+CRYZ	1	RNA processing	Cytoplasm
+CS	1	Metabolic enzyme	Mitochondrion
+CSDE1	5	RNA processing	Cytoplasm
+CTBP1	9	Transcription regulator	Nucleus
+CTDSPL	4	Phosphatase	Nucleus
+CTIF	13	RNA processing	Cytoplasm
+CTNNA1	7	Cytoskeleton/motor	Plasma membrane/junction
+CTNNB1	4	Transcription regulator	Plasma membrane/junction
+CXADR	4	Adhesion/junction	Plasma membrane/junction
+CYP26B1	2	Metabolic enzyme	Endoplasmic reticulum
+DAZL	5	RNA processing	Nucleus
+DCAF7	9	Ubiquitin system	Nucleus
+DCP1A	5	Metabolic enzyme	Nucleus
+DCTN1	7	Cell cycle/division	Cytoskeleton
+DCTN2	7	Cytoskeleton/motor	Cytoskeleton
+DDX1	12	Transcription regulator	Mitochondrion
+DDX19B	12	RNA processing	Nucleus
+DDX23	6	RNA processing	Nucleus
+DDX28	1	RNA processing	Mitochondrion
+DDX3X	5	Transcription regulator	Plasma membrane/junction
+DDX6	5	RNA processing	Nucleus
+DENND6A	7	GTPase/regulator	Endosome/lysosome
+DERL1	2	Membrane trafficking	Endoplasmic reticulum
+DHFR2	12	Metabolic enzyme	Mitochondrion
+DHX30	1	RNA processing	Mitochondrion
+DHX40	6	Metabolic enzyme	Other/unclassified
+DHX8	6	RNA processing	Nucleus
+DIABLO	14	Receptor/signaling	Mitochondrion
+DIRAS3	4	GTPase/regulator	Plasma membrane/junction
+DIS3L	12	RNA processing	Cytoplasm
+DNM1L	12	GTPase/regulator	Mitochondrion
+DUSP26	12	Phosphatase	Golgi
+DUSP5	12	Phosphatase	Nucleus
+DYNC1I2	12	Cytoskeleton/motor	Cytoskeleton
+DYRK3	12	Kinase	Cytoskeleton
+EBAG9	3	Receptor/signaling	Golgi
+EDC3	13	RNA processing	Cytoplasm
+EIF4A2	5	Translation	Other/unclassified
+EIF4A3	13	RNA processing	Nucleus
+EIF4ENIF1	5	Membrane trafficking	Nucleus
+EIF6	12	Translation	Nucleus
+ELAVL1	10	RNA processing	Nucleus
+EMD	2	Cytoskeleton/motor	Nucleus
+ENTR1	7	Cell cycle/division	Endosome/lysosome
+EPB41L4A	4	Cytoskeleton/motor	Cytoskeleton
+ERGIC1	2	Membrane trafficking	Endoplasmic reticulum
+ERGIC2	2	Membrane trafficking	Endoplasmic reticulum
+ESYT1	15	Transporter/channel	Endoplasmic reticulum
+ESYT2	15	Membrane trafficking	Endoplasmic reticulum
+ETF1	13	Translation	Cytoplasm
+EXD2	1	DNA replication/repair	Mitochondrion
+EXOSC10	13	RNA processing	Nucleus
+EYA2	12	Phosphatase	Nucleus
+EZR	7	Cytoskeleton/motor	Plasma membrane/junction
+FAM114A2	12	Other/unclassified	Other/unclassified
+FAM120A	5	RNA processing	Plasma membrane/junction
+FAM120C	5	RNA processing	Other/unclassified
+FAM171A1	4	Other/unclassified	Plasma membrane/junction
+FAM171B	4	Other/unclassified	Other/unclassified
+FASTKD2	1	RNA processing	Mitochondrion
+FASTKD3	1	RNA processing	Mitochondrion
+FASTKD5	1	RNA processing	Mitochondrion
+FBL	6	RNA processing	Nucleus
+FBXL4	12	Ubiquitin system	Mitochondrion
+FBXO42	12	Ubiquitin system	Nucleus
+FBXW11	12	Ubiquitin system	Nucleus
+FIS1	15	Receptor/signaling	Mitochondrion
+FKBP8	15	Metabolic enzyme	Mitochondrion
+FLOT1	4	Membrane trafficking	Endosome/lysosome
+FMR1	5	Transcription regulator	Plasma membrane/junction
+FOXG1	9	Transcription regulator	Nucleus
+FOXL1	9	Transcription regulator	Nucleus
+FUBP3	5	Transcription regulator	Nucleus
+FXR1	5	RNA processing	Nucleus
+FXR2	5	RNA processing	Cytoplasm
+G3BP1	5	RNA processing	Nucleus
+GARRE1	12	GTPase/regulator	Cytoplasm
+GATD3	1	Other/unclassified	Mitochondrion
+GFAP	7	Cytoskeleton/motor	Cytoplasm
+GFM1	1	Translation	Mitochondrion
+GFM2	1	Translation	Mitochondrion
+GID4	6	Ubiquitin system	Other/unclassified
+GIGYF1	7	Translation	Other/unclassified
+GJA1	4	Adhesion/junction	Endoplasmic reticulum
+GJD3	2	Adhesion/junction	Plasma membrane/junction
+GLE1	13	RNA processing	Nucleus
+GOLGA1	7	Transporter/channel	Golgi
+GOLGA2	12	Cell cycle/division	Golgi
+GORASP1	7	Membrane trafficking	Golgi
+GPATCH4	6	RNA processing	Other/unclassified
+GRSF1	6	RNA processing	Mitochondrion
+GSK3A	12	Kinase	Other/unclassified
+GSK3B	7	Kinase	Plasma membrane/junction
+GTPBP1	12	RNA processing	Cytoplasm
+HAX1	12	Receptor/signaling	Mitochondrion
+HBEGF	12	Receptor/signaling	Plasma membrane/junction
+HELZ	5	Transcription regulator	Nucleus
+HINT2	1	Metabolic enzyme	Mitochondrion
+HNRNPA1	10	RNA processing	Nucleus
+HOXA2	9	Transcription regulator	Nucleus
+HOXB2	9	Transcription regulator	Nucleus
+IBTK	12	Receptor/signaling	Nucleus
+IFTAP	12	Other/unclassified	Other/unclassified
+IGF2BP1	5	RNA processing	Nucleus
+IL1A	9	Immunity	Nucleus
+ILF3	6	Transcription regulator	Nucleus
+IMPDH2	12	RNA processing	Nucleus
+INCENP	9	Cell cycle/division	Cytoskeleton
+IPO11	12	Membrane trafficking	Nucleus
+IRS1	12	Receptor/signaling	Nucleus
+JAZF1	12	Transcription regulator	Nucleus
+KCNK3	2	Transporter/channel	Plasma membrane/junction
+KDM1A	7	Chromatin regulator	Nucleus
+KIF1B	13	Cytoskeleton/motor	Mitochondrion
+KIF2A	7	Cell cycle/division	Cytoskeleton
+KLF15	9	Transcription regulator	Nucleus
+KLF6	12	Transcription regulator	Nucleus
+KRT18	7	Cell cycle/division	Nucleus
+KRT19	7	Cytoskeleton/motor	Other/unclassified
+KRT8	7	Cytoskeleton/motor	Cytoskeleton
+LAMP1	3	Receptor/signaling	Endosome/lysosome
+LAMP2	3	Membrane trafficking	Endosome/lysosome
+LAMP3	3	Immunity	Endosome/lysosome
+LAMTOR1	3	GTPase/regulator	Endosome/lysosome
+LARP4B	5	RNA processing	Cytoplasm
+LATS1	7	Kinase	Cytoskeleton
+LCK	4	Kinase	Plasma membrane/junction
+LMAN1	2	Membrane trafficking	Endoplasmic reticulum
+LMNA	6	Cytoskeleton/motor	Nucleus
+LMNB1	6	Cytoskeleton/motor	Nucleus
+LONP1	1	Transcription regulator	Mitochondrion
+LRPPRC	1	Transcription regulator	Mitochondrion
+LRRC59	2	Adhesion/junction	Endoplasmic reticulum
+LSM1	12	RNA processing	Cytoplasm
+LSM12	5	RNA processing	Cytoplasm
+LSM14A	5	Transcription regulator	Cytoskeleton
+LSM2	12	RNA processing	Nucleus
+LSM4	12	RNA processing	Nucleus
+LZTS2	7	Cell cycle/division	Cytoskeleton
+MAP4K4	12	Kinase	Cytoplasm
+MAPRE1	7	Cell cycle/division	Golgi
+MAPRE3	7	Cell cycle/division	Cytoskeleton
+MARCHF5	15	Ubiquitin system	Mitochondrion
+MARCKS	4	Cytoskeleton/motor	Plasma membrane/junction
+MARF1	13	RNA processing	Peroxisome
+MAVS	15	Immunity	Mitochondrion
+MCL1	7	Receptor/signaling	Mitochondrion
+MCRIP2	5	Other/unclassified	Nucleus
+MCU	1	Transporter/channel	Mitochondrion
+MCUB	1	Transporter/channel	Mitochondrion
+MCUR1	1	Transporter/channel	Mitochondrion
+MDH2	1	Metabolic enzyme	Mitochondrion
+METTL15	1	Metabolic enzyme	Mitochondrion
+METTL16	12	RNA processing	Nucleus
+METTL17	1	Translation	Mitochondrion
+METTL3	9	RNA processing	Nucleus
+MEX3B	5	RNA processing	Nucleus
+MFN2	12	GTPase/regulator	Mitochondrion
+MKRN2	5	Ubiquitin system	Nucleus
+MOV10	5	Transcription regulator	Nucleus
+MRPL11	1	Translation	Mitochondrion
+MRPL58	1	Translation	Mitochondrion
+MRPS12	1	Translation	Mitochondrion
+MRPS26	1	Translation	Mitochondrion
+MRRF	1	Translation	Mitochondrion
+MTCH1	15	Transporter/channel	Mitochondrion
+MTCH2	15	Transporter/channel	Mitochondrion
+MTERF3	1	Transcription regulator	Mitochondrion
+MTFMT	1	Translation	Mitochondrion
+MTFR2	12	Other/unclassified	Mitochondrion
+MTG1	12	GTPase/regulator	Mitochondrion
+MTG2	1	RNA processing	Mitochondrion
+MTIF2	1	Translation	Mitochondrion
+MTIF3	1	Translation	Mitochondrion
+MTMR14	7	Metabolic enzyme	Cytoplasm
+MTMR3	12	Transcription regulator	Cytoplasm
+MTMR4	12	Transcription regulator	Endosome/lysosome
+MTMR6	12	Membrane trafficking	Endoplasmic reticulum
+MTNAP1	1	Other/unclassified	Mitochondrion
+MTRES1	1	Transcription regulator	Mitochondrion
+MTRF1	1	Translation	Mitochondrion
+MTRF1L	1	Translation	Mitochondrion
+MTRFR	1	Translation	Mitochondrion
+MTX2	12	Membrane trafficking	Mitochondrion
+NCBP2	13	RNA processing	Nucleus
+NCKIPSD	7	Cytoskeleton/motor	Nucleus
+NDC80	7	Cell cycle/division	Nucleus
+NEDD4	7	Ubiquitin system	Plasma membrane/junction
+NEDD4L	12	Ubiquitin system	Golgi
+NEFM	7	Cytoskeleton/motor	Cytoskeleton
+NFE2L3	9	Transcription regulator	Nucleus
+NGRN	1	Secreted/extracellular	Mitochondrion
+NIFK	6	RNA processing	Nucleus
+NLN	12	Chaperone/protease	Mitochondrion
+NOS1AP	4	Adhesion/junction	Plasma membrane/junction
+NPM1	12	RNA processing	Cytoskeleton
+NRBP1	7	Kinase	Cytoplasm
+NUFIP2	5	RNA processing	Nucleus
+NUP155	2	RNA processing	Nucleus
+NUP50	6	RNA processing	Nucleus
+NUTM2F	12	Other/unclassified	Other/unclassified
+NXF1	13	RNA processing	Nucleus
+OBI1	5	Ubiquitin system	Other/unclassified
+OCIAD1	15	Membrane trafficking	Endosome/lysosome
+OCLN	4	Adhesion/junction	Plasma membrane/junction
+OPA1	14	GTPase/regulator	Mitochondrion
+OPTN	12	Transcription regulator	Golgi
+OTC	1	Metabolic enzyme	Mitochondrion
+OTUD4	5	Ubiquitin system	Nucleus
+PAFAH1B1	7	Cell cycle/division	Cytoskeleton
+PAIP2	5	RNA processing	Cytoplasm
+PANX1	2	Transporter/channel	Endoplasmic reticulum
+PARD3	4	Cell cycle/division	Plasma membrane/junction
+PARN	13	RNA processing	Nucleus
+PARP1	6	Transcription regulator	Nucleus
+PARP10	12	DNA replication/repair	Nucleus
+PARP11	12	RNA processing	Nucleus
+PARP12	12	Transcription regulator	Golgi
+PARP16	2	Metabolic enzyme	Endoplasmic reticulum
+PARP2	12	DNA replication/repair	Nucleus
+PARP4	12	RNA processing	Cytoskeleton
+PARP6	12	Metabolic enzyme	Other/unclassified
+PARP8	12	Metabolic enzyme	Other/unclassified
+PARP9	12	DNA replication/repair	Nucleus
+PAX3-FOXO1	9	Not in UniProt	Not in UniProt
+PCIF1	9	Metabolic enzyme	Nucleus
+PCNT	7	Cytoskeleton/motor	Cytoskeleton
+PDIA4	11	Metabolic enzyme	Endoplasmic reticulum
+PDZD8	15	Transcription regulator	Endoplasmic reticulum
+PEX14	7	Membrane trafficking	Peroxisome
+PEX3	12	Other/unclassified	Peroxisome
+PFN1	7	Cytoskeleton/motor	Cytoskeleton
+PHB2	14	Transcription regulator	Mitochondrion
+PHLPP1	7	Phosphatase	Plasma membrane/junction
+PHRF1	6	Transcription regulator	Other/unclassified
+PMPCA	1	Chaperone/protease	Mitochondrion
+PMPCB	1	Chaperone/protease	Mitochondrion
+POLR1E	6	Transcription regulator	Nucleus
+POLR1G	6	RNA processing	Nucleus
+POLR2C	12	Transcription regulator	Nucleus
+POLR2I	12	Transcription regulator	Nucleus
+PPEF2	12	Phosphatase	Cytoplasm
+PPM1A	12	Phosphatase	Nucleus
+PPM1B	12	Phosphatase	Cytoplasm
+PPP1R15B	12	Receptor/signaling	Other/unclassified
+PPP3CA	7	Phosphatase	Plasma membrane/junction
+PRPF8	12	RNA processing	Nucleus
+PRPH	7	Cytoskeleton/motor	Cytoskeleton
+PRRC2A	5	RNA processing	Nucleus
+PRRC2B	5	RNA processing	Cytoplasm
+PRSS35	12	Secreted/extracellular	Secreted
+PTEN	12	Phosphatase	Nucleus
+PTK2	7	Kinase	Plasma membrane/junction
+PTP4A3	4	Phosphatase	Endosome/lysosome
+PTPN1	15	Phosphatase	Endoplasmic reticulum
+PTPN11	12	Phosphatase	Nucleus
+PTPN12	12	Phosphatase	Plasma membrane/junction
+PTPRA	4	Phosphatase	Plasma membrane/junction
+PTPRB	4	Phosphatase	Other/unclassified
+PTPRD	4	Phosphatase	Other/unclassified
+PTPRE	4	Phosphatase	Plasma membrane/junction
+PTPRF	4	Phosphatase	Other/unclassified
+PTPRK	4	Phosphatase	Plasma membrane/junction
+PTPRM	4	Phosphatase	Plasma membrane/junction
+PTPRN	11	Transcription regulator	Endosome/lysosome
+PTPRN2	2	Phosphatase	Other/unclassified
+PTPRR	12	Phosphatase	Plasma membrane/junction
+PTPRS	4	Phosphatase	Plasma membrane/junction
+PTPRT	4	Phosphatase	Other/unclassified
+PTPRU	4	Phosphatase	Plasma membrane/junction
+PTPRZ1	4	Phosphatase	Plasma membrane/junction
+PUM1	13	RNA processing	Cytoplasm
+PXMP2	2	Other/unclassified	Peroxisome
+PXN	7	Cytoskeleton/motor	Plasma membrane/junction
+R3HDM2	5	RNA processing	Nucleus
+RAB11A	3	GTPase/regulator	Golgi
+RAB18	2	GTPase/regulator	Endoplasmic reticulum
+RAB2A	3	GTPase/regulator	Endoplasmic reticulum
+RAB3B	2	GTPase/regulator	Golgi
+RAB4A	3	GTPase/regulator	Endosome/lysosome
+RAB5A	3	GTPase/regulator	Endosome/lysosome
+RAB5C	3	GTPase/regulator	Endosome/lysosome
+RAB9A	3	GTPase/regulator	Endoplasmic reticulum
+RAC1	8	GTPase/regulator	Plasma membrane/junction
+RAC2	8	GTPase/regulator	Cytoplasm
+RAC3	8	GTPase/regulator	Plasma membrane/junction
+RAF1	12	Kinase	Mitochondrion
+RBM47	5	RNA processing	Nucleus
+RBMS1	5	RNA processing	Nucleus
+RC3H1	5	RNA processing	Cytoplasm
+RC3H2	5	Ubiquitin system	Cytoplasm
+RDX	7	Cytoskeleton/motor	Plasma membrane/junction
+REEP5	2	Other/unclassified	Endoplasmic reticulum
+RHOA	8	GTPase/regulator	Plasma membrane/junction
+RHOB	8	GTPase/regulator	Endosome/lysosome
+RHOBTB1	8	GTPase/regulator	Other/unclassified
+RHOBTB2	8	Ubiquitin system	Other/unclassified
+RHOC	8	GTPase/regulator	Plasma membrane/junction
+RHOD	8	GTPase/regulator	Endosome/lysosome
+RHOF	8	GTPase/regulator	Plasma membrane/junction
+RHOJ	8	GTPase/regulator	Plasma membrane/junction
+RHOQ	8	GTPase/regulator	Plasma membrane/junction
+RHOT2	15	GTPase/regulator	Mitochondrion
+RHOV	8	GTPase/regulator	Endosome/lysosome
+RMDN3	15	Cytoskeleton/motor	Mitochondrion
+RMI1	12	DNA replication/repair	Nucleus
+RND1	8	GTPase/regulator	Plasma membrane/junction
+RND2	8	GTPase/regulator	Other/unclassified
+RNF146	12	Ubiquitin system	Nucleus
+RNF214	5	Transcription regulator	Other/unclassified
+RPL10A	6	Translation	Cytoplasm
+RPL3	6	Translation	Nucleus
+RPL31	6	Translation	Cytoplasm
+RPL4	6	Translation	Cytoplasm
+RPS20	5	Translation	Cytoplasm
+RPS24	6	Translation	Nucleus
+RPS6	6	Translation	Nucleus
+RPUSD3	1	RNA processing	Mitochondrion
+RPUSD4	1	RNA processing	Mitochondrion
+RRAGC	7	GTPase/regulator	Endosome/lysosome
+SAMD4B	12	Transcription regulator	Nucleus
+SAMM50	12	Other/unclassified	Mitochondrion
+SAR1A	2	GTPase/regulator	Endoplasmic reticulum
+SAR1B	2	GTPase/regulator	Endoplasmic reticulum
+SASS6	7	Cell cycle/division	Cytoskeleton
+SBF2	12	GTPase/regulator	Endosome/lysosome
+SEC23A	2	Membrane trafficking	Endoplasmic reticulum
+SEC23B	2	Membrane trafficking	Endoplasmic reticulum
+SEC61B	11	Membrane trafficking	Endoplasmic reticulum
+SEC62	2	Membrane trafficking	Endoplasmic reticulum
+SENP5	12	Ubiquitin system	Nucleus
+SEPTIN10	7	GTPase/regulator	Cytoskeleton
+SEPTIN9	7	GTPase/regulator	Cytoskeleton
+SERBP1	5	RNA processing	Nucleus
+SFXN1	14	Transporter/channel	Mitochondrion
+SH3PXD2B	7	Adhesion/junction	Plasma membrane/junction
+SLC25A12	14	Transporter/channel	Mitochondrion
+SLC25A46	15	Transporter/channel	Mitochondrion
+SLC25A51	1	Transporter/channel	Mitochondrion
+SLIRP	1	Transcription regulator	Mitochondrion
+SLX4	9	DNA replication/repair	Nucleus
+SLX9	12	Other/unclassified	Nucleus
+SMAP2	7	Transcription regulator	Cytoplasm
+SMG6	13	Transcription regulator	Nucleus
+SMG7	9	RNA processing	Nucleus
+SMN1	12	RNA processing	Nucleus
+SOX10	9	Transcription regulator	Mitochondrion
+SOX7	9	Transcription regulator	Nucleus
+SP100	10	Transcription regulator	Nucleus
+SPDYE4	9	Other/unclassified	Other/unclassified
+SQSTM1	7	Transcription regulator	Endoplasmic reticulum
+SRF	9	Transcription regulator	Nucleus
+SRSF1	10	RNA processing	Nucleus
+SRSF7	10	Transcription regulator	Nucleus
+SSH1	12	Phosphatase	Cytoskeleton
+SSH2	12	Phosphatase	Plasma membrane/junction
+SSH3	12	Phosphatase	Cytoskeleton
+SSR1	2	Membrane trafficking	Endoplasmic reticulum
+SSU72	12	Phosphatase	Nucleus
+ST7	15	Other/unclassified	Other/unclassified
+STAU1	6	RNA processing	Endoplasmic reticulum
+STEEP1	12	Membrane trafficking	Endoplasmic reticulum
+STIL	7	Cytoskeleton/motor	Cytoskeleton
+STIM1	2	Cytoskeleton/motor	Endoplasmic reticulum
+STRAP	12	RNA processing	Nucleus
+STX6	3	Membrane trafficking	Golgi
+SUPT5H	9	Transcription regulator	Nucleus
+SURF1	1	Metabolic enzyme	Mitochondrion
+SUZ12	12	Chromatin regulator	Nucleus
+SYMPK	12	RNA processing	Plasma membrane/junction
+SYNE3	7	Cytoskeleton/motor	Endoplasmic reticulum
+TACO1	1	Transcription regulator	Mitochondrion
+TARDBP	10	Transcription regulator	Mitochondrion
+TBC1D22B	12	GTPase/regulator	Other/unclassified
+TBK1	12	Kinase	Cytoplasm
+TBP	6	Transcription regulator	Nucleus
+TBRG4	1	RNA processing	Mitochondrion
+TBX3	12	Transcription regulator	Nucleus
+TDRD3	5	Chromatin regulator	Nucleus
+TEFM	1	Transcription regulator	Mitochondrion
+TERF2IP	6	Transcription regulator	Nucleus
+TEX2	15	Transporter/channel	Endoplasmic reticulum
+TFAM	1	Transcription regulator	Mitochondrion
+THOC1	13	Transcription regulator	Nucleus
+TIA1	10	RNA processing	Nucleus
+TIMM29	12	Membrane trafficking	Mitochondrion
+TIPARP	12	Transcription regulator	Nucleus
+TJP1	7	Adhesion/junction	Plasma membrane/junction
+TJP2	7	Adhesion/junction	Plasma membrane/junction
+TLK1	6	Kinase	Nucleus
+TLK2	6	Kinase	Cytoskeleton
+TMEM70	1	Other/unclassified	Mitochondrion
+TMOD1	7	Cytoskeleton/motor	Cytoskeleton
+TMPO	2	Transcription regulator	Nucleus
+TNKS	12	RNA processing	Golgi
+TNKS2	12	Metabolic enzyme	Golgi
+TNRC6B	5	RNA processing	Cytoplasm
+TNRC6C	5	RNA processing	Other/unclassified
+TOP3A	12	Transcription regulator	Mitochondrion
+TOP3B	5	Transcription regulator	Other/unclassified
+TP53	12	Transcription regulator	Mitochondrion
+TPMT	12	Metabolic enzyme	Cytoplasm
+TPTE	2	Phosphatase	Other/unclassified
+TPTE2	12	Metabolic enzyme	Endoplasmic reticulum
+TRIM25	5	Ubiquitin system	Nucleus
+TRIM36	7	Ubiquitin system	Cytoskeleton
+TRIM52	9	Ubiquitin system	Nucleus
+TRIM56	5	Ubiquitin system	Cytoplasm
+TRUB2	1	RNA processing	Mitochondrion
+TSC22D2	7	Cell cycle/division	Other/unclassified
+TUBA4A	12	GTPase/regulator	Cytoskeleton
+TUBB	12	GTPase/regulator	Cytoskeleton
+TUFM	1	Translation	Mitochondrion
+TUT4	5	Transcription regulator	Nucleus
+UBAP2L	5	RNA processing	Nucleus
+UNK	5	Transcription regulator	Cytoplasm
+USP10	5	Ubiquitin system	Endosome/lysosome
+UTP4	7	Transcription regulator	Nucleus
+VASP	7	Cytoskeleton/motor	Plasma membrane/junction
+VCL	7	Cytoskeleton/motor	Plasma membrane/junction
+VHL	12	Ubiquitin system	Endoplasmic reticulum
+VIM	7	Cytoskeleton/motor	Plasma membrane/junction
+VIRMA	12	RNA processing	Nucleus
+VPS33A	7	Membrane trafficking	Endosome/lysosome
+VPS33B	7	Membrane trafficking	Endosome/lysosome
+VWA8	1	Other/unclassified	Mitochondrion
+WNK1	7	Kinase	Cytoskeleton
+WT1	9	Transcription regulator	Nucleus
+XRN1	13	RNA processing	Cytoplasm
+XRN2	10	Transcription regulator	Nucleus
+YTHDF1	5	RNA processing	Cytoplasm
+YTHDF2	5	RNA processing	Nucleus
+YTHDF3	5	RNA processing	Cytoplasm
+ZC3H7A	5	RNA processing	Nucleus
+ZC3HAV1	5	RNA processing	Endosome/lysosome
+ZFP36	5	RNA processing	Nucleus
+ZFP36L1	5	RNA processing	Nucleus
+ZFPL1	3	Transcription regulator	Golgi
+ZYX	7	Cytoskeleton/motor	Plasma membrane/junction
+_markers	6	Not in UniProt	Not in UniProt

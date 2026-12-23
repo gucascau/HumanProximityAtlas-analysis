@@ -99,7 +99,10 @@ def panel_cell(ax, loc, tech):
     ax.set_aspect("equal")
     ax.set_anchor("N")
     ax.axis("off")
-    ax.set_title("a  516 baits across the cell", **TL)
+    import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), ".."))
+    from atlas_counts import atlas_counts
+    A = atlas_counts()
+    ax.set_title(f"a  {A['bait_genes']} baits across the cell", **TL)
     cx, cy = 0.62, 0.5
     ax.add_patch(Ellipse((cx, cy), 0.86, 0.80, fc=CC["Plasma membrane"][1], ec=CC["Plasma membrane"][0], lw=1.6))
     # cytoskeleton: filaments from a centrosome
@@ -291,10 +294,10 @@ def panel_c(ax, n):
     n_map = len(pd.read_csv(f"{IN}/proximity_map/protein_localization_predictions.tsv", sep="\t", usecols=[0]))
     steps = [("237", "datasets", "human PL datasets\non ProteomeXchange\n(PRIDE, MassIVE)"),
              ("223", "projects", "searched uniformly\nFragPipe 22, LFQ-MBR\n(8,582 runs)"),
-             (f"{n['projects']}", "projects", f"84 public + this study\n{n['comparisons']} comparisons,"
+             (f"{n['projects']}", "projects", f"{n['projects'] - 1} public + this study\n{n['comparisons']} comparisons,"
                                               f"\n{n['baits']} baits")]
     loss = ["DIA or FAIMS (10),\nsearch failed (4)",
-            "no usable bait/control design (114)\nno comparison passes QC (24)\nduplicate deposition (1)\n"
+            "no usable bait/control design (115)\nno comparison passes QC (24)\nduplicate deposition (1)\n"
             "QC: bait enriched; enrichment\nspecific (< 50% of proteins called)"]
     w, h, gap, y0 = 0.15, 0.62, 0.11, 0.3
     for i, (num, unit, txt) in enumerate(steps):

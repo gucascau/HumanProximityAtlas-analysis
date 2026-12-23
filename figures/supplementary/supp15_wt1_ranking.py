@@ -33,8 +33,8 @@ INK, INK2, MUTED = nm.INK, nm.INK2, nm.GREY_D
 NAVY, GREY, LIGHT = nm.NAVY[3], "#9a9a9a", "#d9d9d9"
 BLUE = "#0072B2"
 SHORT = {"Membrane-associated, low specificity (channel baits)": "Membrane-assoc., low specificity",
-         "Mito. membranes (outer, inner, IMS)": "Mito. membranes", "Chromatin / transcriptional co-regulators":
-         "Chromatin / transcr. co-regulators", "Nucleoplasm (TF baits, SWI/SNF)": "Nucleoplasm (TF, SWI/SNF)"}
+         "Mito. outer membrane": "Mito. outer memb.", "Mito. inner membrane / IMS": "Mito. inner memb.", "Chromatin / transcriptional co-regulators":
+         "Chromatin / transcr. co-regulators", "Nucleoplasm / proteasome (TF baits)": "Nucleoplasm (TF baits)"}
 LABEL = ["EEA1", "BCL9L", "LDB1", "MAMLD1", "HIVEP2", "TEAD1", "PRR12", "PYGO2", "JUNB", "MAGI1"]
 
 
@@ -52,6 +52,8 @@ def main():
     pairs = pd.read_csv(f"{R}/P1_matched_pairs.tsv", sep="\t")
     enr = pd.read_csv(f"{R}/P2_enrichment_full_vs_masked.tsv", sep="\t")
     cb = pd.read_csv(f"{R}/P2_bait_cosine_full_vs_masked.tsv", sep="\t", index_col=0)
+    cb = cb.drop(index=["PAX3-FOXO1"], errors="ignore")             # fusion bait excluded (2026-12-14); re-rank
+    cb["rank_full"], cb["rank_masked"] = cb.cosine_full.rank(ascending=False), cb.cosine_masked.rank(ascending=False)
     full = pd.read_csv(f"{R}/P3_ranking_all_calls.tsv", sep="\t", index_col=0)
     stats = pd.read_csv(f"{R}/P3_shortlist_changes.tsv", sep="\t")
     weak = pairs.iloc[0]
@@ -99,12 +101,13 @@ def main():
     ax.scatter(t10.rank_masked, yy, s=12, marker="D", facecolor="white", edgecolor=BLUE, lw=0.8, zorder=4, label="masked")
     ax.set_yticks(yy)
     ax.set_yticklabels(t10.index, fontsize=5.3)
-    ax.set_xlabel("Rank among 511 reference baits\n(neighbourhood-weight cosine)", fontsize=6)
+    ax.set_xlabel(f"Rank among {len(cb)} reference baits\n(neighbourhood-weight cosine)", fontsize=6)
     ax.set_xlim(0, max(12, t10.rank_masked.max() + 1))
     rho = cb[["rank_full", "rank_masked"]].corr(method="spearman").iloc[0, 1]
     ax.text(0.98, 0.97, f"Spearman ρ, all baits = {rho:.3f}", transform=ax.transAxes, ha="right", va="top", fontsize=5, color=INK2)
     ax.legend(fontsize=5, frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, borderaxespad=0.2)
-    ax.text(0.98, 0.9, "top 10 identical", transform=ax.transAxes, ha="right", va="top", fontsize=5, color=INK2)
+    same10 = (cb.sort_values("rank_full").index[:10] == cb.sort_values("rank_masked").index[:10]).all()
+    ax.text(0.98, 0.9, "top 10 identical" if same10 else "top 10 differ", transform=ax.transAxes, ha="right", va="top", fontsize=5, color=INK2)
     style(ax)
     nm.letter(fig, ax, "b", dx=-0.1)
 

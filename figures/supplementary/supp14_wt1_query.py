@@ -182,11 +182,11 @@ def main():
     hbn = hb.div(np.linalg.norm(hb.values, axis=1), axis=0)
     wv = wc.reindex(hb.columns).values
     cos = pd.Series(hbn.values @ (wv / np.linalg.norm(wv)), index=hb.index, name="cosine")
-    d = near.set_index("bait").join(cos, how="inner")
-    tf = d.function_class.fillna("").str.contains("Transcription") | d.index.str.contains("FOXO1")
+    d = near.set_index("bait").join(cos, how="inner").drop(index=["PAX3-FOXO1"], errors="ignore")  # fusion bait excluded
+    tf = d.function_class.fillna("").str.contains("Transcription")
     ax.scatter(d.overlap[~tf], d.cosine[~tf], s=4, color=GREY, lw=0, alpha=0.7, label="other baits")
     ax.scatter(d.overlap[tf], d.cosine[tf], s=6, color=DARK, lw=0, label="transcription regulators")
-    lab = {"PAX3-FOXO1", "SOX7", "FOXG1", "SMG7"}
+    lab = {"SOX10", "SOX7", "FOXG1", "SMG7"}
     for b_ in lab:
         if b_ in d.index:
             ax.annotate(b_, (d.loc[b_, "overlap"], d.loc[b_, "cosine"]), (3, 2), textcoords="offset points",
