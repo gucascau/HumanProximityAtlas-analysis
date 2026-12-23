@@ -29,6 +29,8 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import zlib
+
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.stats import fisher_exact  # noqa: E402
@@ -119,6 +121,7 @@ def main():
         s_comp = csum / np.maximum(csize, 1)
         auc = roc_auc_score(y, s)
         null = []
+        rng = np.random.default_rng([SEED, zlib.crc32(f"{fam}|{name}".encode())])   # per-set stream: independent of set order
         for _ in range(N_NULL):                                  # bait-count-matched random sets
             idx = []
             for dd, n in pd.Series(dec[y == 1]).value_counts().items():

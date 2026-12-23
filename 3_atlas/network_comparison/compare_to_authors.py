@@ -3,7 +3,9 @@
 
 Projects whose publication (Datasets/Annotations/project_pmids.tsv) has BioGRID 'Proximity Label-MS'
 records for the project's bait genes. Authors' hits = BioGRID Proximity Label-MS interactions from that
-PMID for the bait (symbols mapped to HGNC). Reanalysis, per project x bait gene (QC-passing comparisons,
+PMID in which the bait is the bait (Interactor A; symbols mapped to HGNC). Records in which our bait is only
+the prey of another bait (e.g. the 14-3-3 baits of PXD033756's paper) are not the authors' list for this bait
+and are not used (2026-12-23). Reanalysis, per project x bait gene (QC-passing comparisons,
 gene level): binding = adj. P <= 0.05 and logFC > 0.25 in any of the bait's comparisons in the project;
 quantified = present in any of them.
 Authors' hits are split into: recovered (we call binding) | missed (we quantify, not called) |
@@ -70,7 +72,7 @@ def main():
     for r in pm.itertuples():
         a = bg[bg.pmid == r.pmid]
         for bait in sorted(ours.loc[ours.PXD == r.PXD, "bait_h"].unique()):
-            auth = (set(a.loc[a.a == bait, "b"]) | set(a.loc[a.b == bait, "a"])) - {bait}
+            auth = set(a.loc[a.a == bait, "b"]) - {bait}      # BioGRID Proximity Label-MS: Interactor A = bait
             if not auth:
                 continue
             o = ours[(ours.PXD == r.PXD) & (ours.bait_h == bait)].set_index("prey_h")

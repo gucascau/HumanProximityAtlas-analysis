@@ -496,7 +496,7 @@ def main():
     for meth in METHODS:
         bs_ = best[best.method == meth]
         it = full[(full.method == meth) & full.protein.isin(bs_.protein)]
-        common = set(bs_.protein) & set(it.protein)     # proteins placed by both (paired comparison)
+        common = sorted(set(bs_.protein) & set(it.protein))   # proteins placed by both (paired); sorted so the seeded bootstrap does not depend on set order
         for src, d in (("best single project", bs_), ("integrated", it)):
             q1a += evaluate(d, truths, common, rng, dict(method=meth, source=src), fracs=(1.0, 0.5))
         # paired difference integrated - single on the same proteins

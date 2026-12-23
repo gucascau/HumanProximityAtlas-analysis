@@ -55,7 +55,7 @@ def main():
 
     # call precision per comparison group (localization-consistent fraction of default calls)
     bait = s.comparison_id.str.split("|").str[0]
-    c = s[s.default_call & (s.prey != bait)].copy()
+    c = s[s.default_call & (s.prey != bait) & s.comparison_id.isin(cur | hf)].copy()   # only the two sets compared
     c["bait"] = c.comparison_id.str.split("|").str[0]
     c["loc"] = [(bool(up_sets.get(p)) and bool(up_sets.get(b))) and bool(up_sets[p] & up_sets[b]) if up_sets.get(p)
                 and up_sets.get(b) else np.nan for p, b in zip(c.prey, c.bait)]

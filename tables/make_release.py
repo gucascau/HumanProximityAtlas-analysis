@@ -135,11 +135,19 @@ def main():
     exc["bait_gene"] = exc.comparison_id.map(fix).fillna(exc.bait_gene)
     reason = {"bait_not_enriched": "bait not among the called proteins", "high_frac_DEP": "> 50% of proteins called",
               "no_DEPs": "no proteins called"}
+    # 2026-12-23: comparisons that are not proximity labelling (apply_comparison_curation.py) are listed with their reason
+    bi = pd.read_csv(f"{B}/Results/BaitInteractomes/bait_index.tsv", sep="\t")
+    bi = bi[bi.qc_flag == "not_proximity_labelling"]
+    npl = pd.DataFrame({"comparison_id": bi.bait_gene + "|" + bi.dataset.str.split("_").str[0] + "|" + bi.comparison,
+                        "collection": bi.collection, "bait_gene": bi.bait_gene,
+                        "qc_toolkit": "not proximity labelling: " + bi.curation_note.astype(str),
+                        "qc_raw": "not assessed", "n_bait_reps": bi.n_bait, "n_ctrl_reps": bi.n_ctrl})
+    exc = pd.concat([exc, npl[~npl.comparison_id.isin(exc.comparison_id)]], ignore_index=True)
     write(exc, "1_experiments/comparisons_excluded.tsv", 1, {
         "comparison_id": ("comparison_id", "Comparison identifier"),
         "collection": ("collection", "Source collection"),
         "bait_gene": ("bait_gene", "Bait gene"),
-        "qc_reason": (lambda d: d.qc_toolkit.map(reason).fillna(d.qc_toolkit), "Reason for exclusion (toolkit QC)"),
+        "qc_reason": (lambda d: d.qc_toolkit.map(reason).fillna(d.qc_toolkit), "Reason for exclusion (toolkit QC, or not a proximity-labelling comparison)"),
         "raw_intensity_qc": ("qc_raw", "Result of the method-independent raw-intensity QC"),
         "n_bait_samples": ("n_bait_reps", "Bait replicates"),
         "n_control_samples": ("n_ctrl_reps", "Control replicates"),

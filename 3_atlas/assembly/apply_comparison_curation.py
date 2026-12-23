@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Curation of atlas comparisons after the 2026-12-22 audit (run once, before integrate_ok_results.py).
 
-1. Five comparisons are not valid proximity-labelling comparisons and are removed from the atlas and from the
+1. Five atlas comparisons (plus nine QC-failed ones, added 2026-12-23: eight FLAG-IP comparisons in PXD001667
+   and the GSK3B AP-MS in PXD038864) are not valid proximity-labelling comparisons and are removed from the atlas and from the
    real-data benchmark (qc_flag set to "not_proximity_labelling" in bait_index.tsv; rows dropped from
    Results/Benchmark/real.tsv and all_comparisons.tsv):
      GSK3A|PXD038864|KCormierAPMS_GSK3A          FLAG affinity purification (AP-MS), no biotin labelling
@@ -32,6 +33,17 @@ NOT_PL = {  # (dataset prefix, comparison) -> reason
     ("PXD056431", "DTR_CT_ARN8_HBEGFOE_10mB_Bdp_mdRP_h10p_JA_vs_controls"): "mismatched controls (other cell line/time)",
     # COIL_BioID_NS5_vs_controls (same project, proper BioID controls) is kept
     ("PXD005799", "COIL_BioID_NS_vs_controls"): "controls are other viral-bait samples incl. FLAG-IP runs",
+    # 2026-12-23: further non-labelling comparisons; all had failed toolkit QC, so they were never in the atlas, but
+    # they entered the analyses run on all comparisons (Extended Data Fig. 4, QC atlas variants)
+    ("PXD001667", "FlagBirA_FBXW11_Flag_vs_controls"): "FLAG immunoprecipitation (FlagIP runs), no labelling",
+    ("PXD001667", "FlagBirA_FBXW11_Flag_MG132_vs_controls"): "FLAG immunoprecipitation (FlagIP runs), no labelling",
+    ("PXD001667", "Control_Flag_FlagBirA_ITCH_vs_controls"): "FLAG immunoprecipitation (FlagIP runs), no labelling",
+    ("PXD001667", "Control_Flag_FlagBirA_ITCH_MG132_vs_controls"): "FLAG immunoprecipitation (FlagIP runs), no labelling",
+    ("PXD001667", "Control_Flag_FlagBirA_HRD1_vs_controls"): "FLAG immunoprecipitation (FlagIP runs), no labelling",
+    ("PXD001667", "Control_Flag_FlagBirA_HRD1_MG132_vs_controls"): "FLAG immunoprecipitation (FlagIP runs), no labelling",
+    ("PXD001667", "Control_Flag_FlagBirA_FZR1_vs_controls"): "FLAG immunoprecipitation (FlagIP runs), no labelling",
+    ("PXD001667", "Control_Flag_FlagBirA_FZR1_MG132_vs_controls"): "FLAG immunoprecipitation (FlagIP runs), no labelling",
+    ("PXD038864", "KCormierAPMS_GSK3B_vs_controls"): "FLAG AP-MS, no biotin labelling",
 }
 RELABEL = {("PXD016404", "RAB18_vs_controls"): "SEC22A"}
 

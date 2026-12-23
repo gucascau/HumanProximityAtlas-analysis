@@ -224,7 +224,7 @@ def st2():
                [("1_experiments/projects.tsv", "projects", "projects with ProteomeXchange or MassIVE identifiers",
                  ["collection"]),
                 ("1_experiments/comparisons.tsv", "comparisons", "comparisons in the atlas"),
-                ("1_experiments/comparisons_excluded.tsv", "comparisons_excluded", "comparisons excluded by QC",
+                ("1_experiments/comparisons_excluded.tsv", "comparisons_excluded", "comparisons excluded by QC or as not proximity labelling",
                  ["collection"])])
 
 
