@@ -78,6 +78,10 @@ def main():
     summ = pd.read_csv(f"{IN}/tables/bait_binding_summary.tsv", sep="\t")
     summ = summ[summ.PXD_ID != DROP]
     proj = pd.read_csv(f"{IN}/tables/project_summary.tsv", sep="\t")
+    # 2026-12-26: comparison counts as in the release and Supplementary Table 1 (recounted from the atlas; the summary
+    # table gave PXD015531 117 instead of 119)
+    rel_proj = pd.read_csv(f"{REL}/1_experiments/projects.tsv", sep="\t").set_index("project").comparisons_in_atlas
+    proj["comparisons_qc_pass"] = proj.PXD.map(rel_proj).fillna(proj.comparisons_qc_pass).astype(int)
     proj = proj[(proj.PXD != DROP) & (proj.comparisons_qc_pass > 0)]
     pinfo = proj.set_index("PXD")
     pairs = pd.read_csv(f"{IN}/tables/bait_binding_pairs.tsv.gz", sep="\t", low_memory=False)
