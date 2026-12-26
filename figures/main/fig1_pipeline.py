@@ -18,7 +18,8 @@ FigED_release_timeline.{pdf,png} for Extended Data.
 Inputs: Results/Benchmark/benchmark_calls.tsv; integrated/temporal_holdout/project_dates.tsv;
         integrated/tables/bait_binding_summary.tsv
 Output: Results/BaitInteractomes/figures/Fig1_main.{pdf,png} + Fig1_main_source_data.xlsx;
-        Fig1b_left.{pdf,png} and Fig1b_right.{pdf,png} (the two panel-b plots as separate files)
+        Fig1b_left.{pdf,png} and Fig1b_right.{pdf,png} (the two panel-b plots as separate files);
+        Fig1_panels/Fig1{a..e}.{pdf,png} (each panel cropped from the assembled figure)
 Usage: python3 fig1_main.py
 """
 import importlib.util
@@ -436,17 +437,27 @@ def main():
     gs = fig.add_gridspec(3, 1, height_ratios=[1.12, 0.5, 0.95], hspace=0.33, left=0.07, right=0.975, top=0.965,
                           bottom=0.04)
     r1 = gs[0].subgridspec(1, 4, width_ratios=[1.3, 0.7, 0.72, 0.4], wspace=0.62)
-    panel_cell(fig.add_subplot(r1[0]), loc, tech)
-    stats = panel_b(fig.add_subplot(r1[1]), fig.add_subplot(r1[2]), p)
-    panel_b_key(fig.add_subplot(r1[3]), stats, p.shape[1])
+    ax_a = fig.add_subplot(r1[0])
+    panel_cell(ax_a, loc, tech)
+    ax_bl, ax_br, ax_bk = fig.add_subplot(r1[1]), fig.add_subplot(r1[2]), fig.add_subplot(r1[3])
+    stats = panel_b(ax_bl, ax_br, p)
+    panel_b_key(ax_bk, stats, p.shape[1])
     save_b_panels(p)
-    panel_c(fig.add_subplot(gs[1]), n)
+    ax_c = fig.add_subplot(gs[1])
+    panel_c(ax_c, n)
     r3 = gs[2].subgridspec(1, 2, width_ratios=[1.6, 1.0], wspace=0.12)
-    panel_d(fig.add_subplot(r3[0]))
-    panel_e(fig.add_subplot(r3[1]))
+    ax_d, ax_e = fig.add_subplot(r3[0]), fig.add_subplot(r3[1])
+    panel_d(ax_d)
+    panel_e(ax_e)
 
+    # Nature Methods style as Figs 2-6: in-panel titles 'a  ...' become bold letters outside the plots (the titles'
+    # content is in the legend)
+    f4.nm.retrofit_letters(fig)
     for ext in ("pdf", "png"):
         fig.savefig(f"{FIG}/Fig1_main.{ext}", dpi=300)
+    # single panels, cropped from the same rendering (as for Figs 2-6): Fig1_panels/Fig1{a..e}.{pdf,png}
+    f4.nm.save_panels(fig, {"a": ax_a, "b": [ax_bl, ax_br, ax_bk], "c": ax_c, "d": ax_d, "e": ax_e},
+                      f"{FIG}/Fig1_panels", "Fig1")
     with pd.ExcelWriter(f"{FIG}/Fig1_main_source_data.xlsx") as xw:
         loc.to_frame("bait_genes").to_excel(xw, sheet_name="a_compartment")
         tech.to_frame("bait_genes").to_excel(xw, sheet_name="a_enzyme")

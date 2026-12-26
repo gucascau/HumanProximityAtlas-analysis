@@ -114,7 +114,9 @@ def main():
     AQ = f"{B}/Results/BaitInteractomes/integrated/atlas_qc_variant"
     am = pd.read_csv(f"{AQ}/maps.tsv", sep="\t")
     ae = pd.read_csv(f"{AQ}/evaluation.tsv", sep="\t")
-    VAR = [("current", "Published set", nm.NAVY[3]), ("+ high_frac", "+ 185 comparisons\n(> 50% called)", "#D55E00"),
+    _all = am[am.setting == "all"].set_index("variant").comparisons
+    n_added = int(_all["+ high_frac"] - _all["current"])  # comparisons restored by dropping the > 50% rule
+    VAR = [("current", "Published set", nm.NAVY[3]), ("+ high_frac", f"+ {n_added} comparisons\n(> 50% called)", "#D55E00"),
            ("raw QC", "Raw-intensity\nQC set", "#f2a57c")]
     g2 = G2[1].subgridspec(1, 4, wspace=0.6, width_ratios=[1, 1, 1.3, 1.3])
     for j, (col, ylab, ttl) in enumerate((("proteins_mapped", "Proteins in the map", "d  Atlas test: coverage"),

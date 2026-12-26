@@ -249,9 +249,10 @@ def st3():
 
 
 def st4():
+    n_map = len(rel("3_organisation/protein_map.tsv"))
     st_release("ST4_protein_map", "Proximity map: neighborhood, compartment and confidence for every mapped protein",
                ["NMF neighborhood (k = 20), predicted compartment, confidence tier, reproducibility over bait-resampled "
-                "refits, nearest map neighbors and agreement with UniProt, HPA and the Human Cell Map for the 7,023 "
+                f"refits, nearest map neighbors and agreement with UniProt, HPA and the Human Cell Map for the {n_map:,} "
                 "mapped proteins."],
                [("3_organisation/protein_map.tsv", "protein_map", "one row per mapped protein")])
 
@@ -279,6 +280,8 @@ def st7():
 
 # ---------------------------------------------------------------------------------------------------------------- ST6
 def st6():
+    from table_new_predictions import summary_numbers   # README numbers from the current outputs (2026-12-26)
+    n = summary_numbers()
     src = f"{R}/BaitInteractomes/Manuscript/Supplementary_Table_new_predictions.xlsx"
     agree = ("whether the reference places the protein in the predicted compartment (agrees), elsewhere (differs) or "
              "does not cover it (blank)")
@@ -309,7 +312,7 @@ def st6():
                              "route", "Poorly characterized": "UniProt annotation score <= 3 or uncharacterized family name",
         "Nearest map neighbors": "The ten most similar proteins by cosine similarity of bait profiles"}
     sheets = []
-    for s, d in (("All new predictions", "all 2,151 new predictions"),
+    for s, d in (("All new predictions", "all new predictions"),
                  ("Prioritized", "high/medium confidence, >= 1 independent agreement, no conflict"),
                  ("No UniProt location", "no UniProt subcellular location"),
                  ("UniProt general only", "UniProt gives only a general location")):
@@ -323,10 +326,10 @@ def st6():
           ["A new prediction is a protein assigned to a compartment by the proximity map (high, medium or low "
            "confidence) when that compartment is supported neither by UniProt (full annotation) nor by the Human Cell "
            "Map; compared as broad compartments (Methods). This is the definition of new assignments in the temporal "
-           "hold-out (Fig. 5b) and the imaging analysis (Fig. 5g). 2,151 of the 6,790 assigned proteins meet it (955 of "
-           "high or medium confidence).",
+           "hold-out (Fig. 5b) and the imaging analysis (Fig. 5g). "
+           f"{n['n_new']} of the {n['n_map']} assigned proteins meet it ({n['n_hm']} of high or medium confidence).",
            "Caution: as a group, new assignments of the map built from projects released before 2023 did not replicate "
-           "in later projects (odds ratio 1.06; Fig. 5b), and new assignments did not agree with imaging above chance "
+           f"in later projects (odds ratio {n['odds']}; Fig. 5b), and new assignments did not agree with imaging above chance "
            "(Fig. 5g); they are hypotheses for testing. Independent-evidence columns, none used to build or name the "
            "map: HPA immunofluorescence, OpenCell (Cho et al., 2022) and organelle-IP (Hein et al., 2025)."], sheets)
 
